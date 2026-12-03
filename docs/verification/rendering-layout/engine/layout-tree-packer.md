@@ -14,7 +14,7 @@ the unsupported-node-type guard are all measured on production output.
 
 #### Test Environment
 
-- **Framework**: xUnit v4 running on the .NET SDK.
+- **Framework**: xUnit running on the .NET SDK.
 - **Runner**: `dotnet test` invoked by `build.ps1` and the CI pipeline.
 - **Project**: `test/DemaConsulting.Rendering.Layout.Tests/Engine/LayoutTreePackerTests.cs` and
   `test/DemaConsulting.Rendering.Layout.Tests/Engine/EmptySpaceMeterTests.cs` (the empty-space measure).

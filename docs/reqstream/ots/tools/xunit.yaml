@@ -17,9 +17,10 @@ sections:
           - id: Rendering-OTS-xUnit-Execute
             title: xUnit shall discover and execute unit tests.
             justification: |
-              xUnit v4 (xunit.v3, version 4.x), running on Microsoft.Testing.Platform (MTP), is the
-              unit-testing framework used by the project. It discovers and runs all test methods
-              annotated with [Fact] or [Theory]. These passing tests, drawn from across the solution,
+              xUnit (the xunit.v3 package, at the version referenced in each test/*/*.csproj project
+              file), running on Microsoft.Testing.Platform (MTP), is the unit-testing framework used
+              by the project. It discovers and runs all test methods annotated with [Fact] or
+              [Theory]. These passing tests, drawn from across the solution,
               confirm the framework correctly identifies and executes each test method.
             tags: [ots]
             tests:
@@ -34,7 +35,7 @@ sections:
           - id: Rendering-OTS-xUnit-Report
             title: xUnit shall record test results in TRX output files.
             justification: |
-              xUnit v4 (xunit.v3, version 4.x) with the Microsoft.Testing.Extensions.TrxReport MTP
+              xUnit (the xunit.v3 package) with the Microsoft.Testing.Extensions.TrxReport MTP
               extension writes TRX result files that feed into coverage reporting and requirements
               traceability via ReqStream. The presence of these named test results in the TRX output
               confirms the reporting pipeline is functioning correctly.

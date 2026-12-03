@@ -9,11 +9,11 @@ against every requirement, so xUnit underpins the entire verification pipeline.
 
 ### Features Used
 
-- **Test discovery and execution** — xUnit v4 (`xunit.v3`, version 4.x) discovers and runs all methods
-  annotated with `[Fact]` or `[Theory]` across the model, layout, and renderer test projects. Each test
-  project builds as a standalone Microsoft.Testing.Platform (MTP) executable
-  (`UseMicrosoftTestingPlatformRunner`), which `dotnet test` invokes directly per the MTP `dotnet test`
-  mode configured in `global.json`.
+- **Test discovery and execution** — xUnit (the `xunit.v3` package, at the version referenced in each `test/*/*.csproj`)
+  discovers and runs all methods annotated with `[Fact]` or `[Theory]` across the model, layout, and renderer test
+  projects. Each test project builds as a standalone Microsoft.Testing.Platform (MTP) executable
+  (`UseMicrosoftTestingPlatformRunner`), which `dotnet test` invokes directly per the MTP `dotnet test` mode configured
+  in `global.json`.
 - **TRX result reporting** — the `Microsoft.Testing.Extensions.TrxReport` MTP extension writes TRX
   result files (via `dotnet test --report-trx`) that feed coverage reporting and requirements
   traceability through ReqStream.

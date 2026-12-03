@@ -16,7 +16,7 @@ hundreds of pseudo-random flat graphs to prove byte-identical behavior.
 
 ### Test Environment
 
-- **Framework**: xUnit v4 running on the .NET SDK.
+- **Framework**: xUnit running on the .NET SDK.
 - **Runner**: `dotnet test` invoked by `build.ps1` and the CI pipeline.
 - **Project**: `test/DemaConsulting.Rendering.Layout.Tests/HierarchicalLayoutAlgorithmTests.cs`, plus
   `NotationPrimitivePassThroughTests.cs` (appearance pass-through and in-tab folder title reserve) in the
