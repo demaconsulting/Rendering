@@ -1,10 +1,10 @@
 ---
-# Quality/process requirements grouping Rendering's use of off-the-shelf (OTS) process
-# tooling and third-party rendering dependencies. These requirements exist so that
-# OTS-derived requirements (which describe capabilities the repository's build/quality
-# pipeline or renderer implementations rely on from third-party tools, not user-visible
+# Quality/process requirements grouping Rendering's use of off-the-shelf (OTS) tools.
+# These requirements exist so that OTS tool requirements (which describe capabilities the
+# repository's build/quality pipeline relies on from third-party tools, not user-visible
 # rendering functionality) are not reported as orphans by
-# `dotnet reqstream --requirements requirements.yaml --enforce`.
+# `dotnet reqstream --requirements requirements.yaml --enforce`. The runtime OTS item
+# (CanvasNet) instead traces to the unit requirements of the renderers that use it.
 sections:
   - title: Quality Requirements
     requirements:
@@ -37,11 +37,14 @@ sections:
           - Rendering-OTS-VersionMark-Lint
 
       - id: Rendering-Quality-StaticAnalysis
-        title: The repository shall rely on SarifMark and SonarMark to enforce static-analysis quality gates.
+        title: >-
+          The repository shall rely on SonarScanner, SarifMark, and SonarMark to submit and
+          enforce static-analysis quality gates.
         tags: [quality]
         justification: |
-          Code quality assurance depends on SarifMark's SARIF-based enforcement and
-          SonarMark's SonarCloud integration. This grouping requirement links those
+          Code quality assurance depends on SonarScanner's submission of the build analysis to
+          SonarCloud, SarifMark's SARIF-based enforcement, and SonarMark's SonarCloud
+          integration. This grouping requirement links those
           OTS requirements to the quality root so they participate in orphan
           detection without being falsely reported as disconnected from rendering
           functionality.
@@ -49,6 +52,7 @@ sections:
           - Rendering-OTS-SarifMark
           - Rendering-OTS-SarifMark-Enforcement
           - Rendering-OTS-SonarMark
+          - Rendering-OTS-SonarScanner-Analysis
 
       - id: Rendering-Quality-PeerReview
         title: The repository shall rely on ReviewMark to enforce peer-review tracking and reporting.
@@ -68,17 +72,23 @@ sections:
           - Rendering-OTS-ReviewMark-DirectoryOverride
 
       - id: Rendering-Quality-DocumentationGeneration
-        title: The repository shall rely on Pandoc and WeasyPrint to generate HTML and PDF documentation.
+        title: >-
+          The repository shall rely on Pandoc, WeasyPrint, the CanvasNet tool, and ApiMark to
+          generate HTML, PDF, and API documentation.
         tags: [quality]
         justification: |
-          Documentation generation depends on Pandoc's format conversion and
-          WeasyPrint's PDF rendering. This grouping requirement links those OTS
+          Documentation generation depends on Pandoc's format conversion, WeasyPrint's PDF
+          rendering, the CanvasNet tool's diagram rendering, and ApiMark's API documentation
+          packed into each NuGet package. This grouping requirement links those OTS
           requirements to the quality root so they participate in orphan detection
           without being falsely reported as disconnected from rendering
           functionality.
         children:
           - Rendering-OTS-Pandoc
           - Rendering-OTS-WeasyPrint
+          - Rendering-OTS-CanvasNetTool-PandocFilter
+          - Rendering-OTS-CanvasNetTool-Render
+          - Rendering-OTS-ApiMark
 
       - id: Rendering-Quality-RequirementsTraceability
         title: >-
@@ -109,19 +119,20 @@ sections:
           - Rendering-OTS-SysML2Tools-Lint
           - Rendering-OTS-SysML2Tools-Render
 
-      - id: Rendering-Quality-RasterRendering
+      - id: Rendering-Quality-Linting
         title: >-
-          The Rendering.CanvasNet system shall rely on CanvasNet to rasterize, render
-          text, and encode PNG and JPEG output.
+          The repository shall rely on YamlLint, LintMark, and TextLint to lint its YAML,
+          Markdown, and spelling on every CI run.
         tags: [quality]
         justification: |
-          Raster output depends on CanvasNet's managed rasterization, text-layout, and
-          format-encoding capabilities across all supported platforms. This grouping
-          requirement links those OTS requirements to the quality root so they
-          participate in orphan detection without being falsely reported as
-          disconnected from rendering functionality.
+          Well-formed YAML, consistently formatted Markdown, and correct spelling keep the
+          configuration and the compliance documents trustworthy. CI only lints and fails on
+          findings; repairing formatting is a local fix.ps1 step run by developers and agents
+          before a commit. This grouping requirement links the lint and auto-fix OTS
+          requirements to the quality root so they participate in orphan detection.
         children:
-          - Rendering-OTS-CanvasNet-Rasterize
-          - Rendering-OTS-CanvasNet-Text
-          - Rendering-OTS-CanvasNet-EncodePng
-          - Rendering-OTS-CanvasNet-EncodeJpeg
+          - Rendering-OTS-YamlLint-Lint
+          - Rendering-OTS-YamlLint-Fix
+          - Rendering-OTS-LintMark-Lint
+          - Rendering-OTS-LintMark-Fix
+          - Rendering-OTS-TextLint-SpellCheck

@@ -12,4 +12,7 @@ package RenderingCanvasNet_CanvasNetRasterRenderer {
             requirementFiles = ("docs/reqstream/rendering-canvasnet/canvasnet-raster-renderer.yaml");
         }
     }
+
+    // Draws shapes, lines, and text on a CanvasNet surface with its loaded typefaces
+    dependency CanvasNetRasterRenderer to OtsDependencies::CanvasNet;
 }

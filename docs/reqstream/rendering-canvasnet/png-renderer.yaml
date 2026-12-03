@@ -17,6 +17,8 @@ sections:
         justification: |
           PNG is the default lossless raster format for diagrams; reporting its media type and
           extension lets callers select and name the output correctly.
+        children:
+          - Rendering-OTS-CanvasNet-EncodePng
         tests:
           - Render_SingleBox_ProducesPngSignature
           - PngRenderer_Render_EmptyTree_WritesPngSignature

@@ -18,6 +18,7 @@ namespace DemaConsulting.Rendering.Gallery;
 ///     baseline of <see cref="LayoutQualityBaseline"/> (main@219650c) is generated from the same
 ///     <see cref="LayoutQualityMetrics"/>, so the picture and the numbers can never drift apart.
 /// </summary>
+[Collection("Sequential")]
 public sealed class GalleryLayoutQualityTests
 {
     /// <summary>Slack, in measurement units, for comparing a floating point metric with its baseline.</summary>

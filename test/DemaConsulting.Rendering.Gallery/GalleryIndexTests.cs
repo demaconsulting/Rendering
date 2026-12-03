@@ -10,6 +10,7 @@ namespace DemaConsulting.Rendering.Gallery;
 ///     showcase" mode — selected by <c>RENDERING_GALLERY_DIR</c> — so ordinary test runs never write a
 ///     Markdown file into the build output where the lint gate would pick it up.
 /// </summary>
+[Collection("Sequential")]
 public sealed class GalleryIndexTests
 {
     /// <summary>

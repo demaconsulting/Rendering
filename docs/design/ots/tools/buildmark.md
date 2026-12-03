@@ -12,7 +12,7 @@ without hand-maintained changelogs.
 
 - **Self-validation** (`--validate --results`) — runs BuildMark's built-in self-validation suite and
   writes a TRX result consumed by ReqStream for OTS traceability.
-- **Build-notes report generation** (`--build-version`, `--report`, `--report-depth`) — produces
+- **Build-notes report generation** (`--build-version`, `--report`, `--depth`) — produces
   `docs/build_notes/generated/build_notes.md` from the current build version and GitHub Actions
   metadata, including Git tag/commit integration, GitHub issue and pull-request tracking, known-issue
   reporting, and label/type-based routing of items into report sections.

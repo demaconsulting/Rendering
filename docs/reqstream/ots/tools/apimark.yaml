@@ -1,0 +1,21 @@
+---
+# ApiMark OTS Software Requirements
+#
+# Requirements for the ApiMark API documentation generator (DemaConsulting.ApiMark.MSBuild) that
+# packs Markdown API documentation into every Rendering NuGet package.
+
+sections:
+  - title: OTS Software Requirements
+    sections:
+      - title: ApiMark Requirements
+        requirements:
+          - id: Rendering-OTS-ApiMark
+            title: ApiMark shall generate API documentation for each library and pack it into its NuGet package.
+            justification: |
+              ApiMark generates Markdown API documentation from each library assembly and its XML
+              documentation file during the build, and packs it into the api/ folder of the package,
+              making every public type and member discoverable by consumers, including automated
+              agents. FileAssert checks that all five packages contain the documentation.
+            tags: [ots]
+            tests:
+              - ApiMark_NuGetPackagesContainDocs

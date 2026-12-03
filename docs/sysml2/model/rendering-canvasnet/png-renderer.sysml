@@ -12,4 +12,7 @@ package RenderingCanvasNet_PngRenderer {
             requirementFiles = ("docs/reqstream/rendering-canvasnet/png-renderer.yaml");
         }
     }
+
+    // Encodes the drawn surface with the CanvasNet PNG codec
+    dependency PngRenderer to OtsDependencies::CanvasNet;
 }

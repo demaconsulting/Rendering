@@ -17,5 +17,7 @@ sections:
         justification: |
           JPEG produces small, widely compatible images for diagrams where lossy compression is
           acceptable; advertising both extensions lets callers resolve the renderer by either name.
+        children:
+          - Rendering-OTS-CanvasNet-EncodeJpeg
         tests:
           - JpegRenderer_Render_ProducesJpegSignature
