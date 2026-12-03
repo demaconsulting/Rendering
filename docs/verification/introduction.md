@@ -83,8 +83,9 @@ In-house items have artifacts in these parallel locations:
 
 OTS items have parallel artifacts in:
 
-- Requirements: `docs/reqstream/ots/{ots-name}.yaml` (kebab-case)
-- Verification: `docs/verification/ots/{ots-name}.md` (kebab-case)
+- Requirements: `docs/reqstream/ots/{ots-name}.yaml` (runtime OTS) or
+  `docs/reqstream/ots/tools/{tool-name}.yaml` (OTS tools), kebab-case
+- Verification: `docs/verification/ots/{ots-name}.md` or `docs/verification/ots/tools/{tool-name}.md`
 
 Review-sets: defined in `.reviewmark.yaml`
 

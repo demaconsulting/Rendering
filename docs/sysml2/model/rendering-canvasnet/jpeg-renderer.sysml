@@ -12,4 +12,7 @@ package RenderingCanvasNet_JpegRenderer {
             requirementFiles = ("docs/reqstream/rendering-canvasnet/jpeg-renderer.yaml");
         }
     }
+
+    // Encodes the drawn surface with the CanvasNet JPEG codec
+    dependency JpegRenderer to OtsDependencies::CanvasNet;
 }

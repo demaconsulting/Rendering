@@ -21,6 +21,9 @@ sections:
           a complete diagram; the theme background makes the output usable in formats without
           transparency, such as JPEG, while keeping the canvas fill, hollow-marker occlusion, and
           midpoint-label backplates consistent under non-white themes.
+        children:
+          - Rendering-OTS-CanvasNet-Rasterize
+          - Rendering-OTS-CanvasNet-Text
         tests:
           - PngRenderer_Render_SingleBox_ProducesNonEmptyOutput
           - PngRenderer_Render_BackgroundIsThemeBackground

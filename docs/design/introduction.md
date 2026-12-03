@@ -101,20 +101,21 @@ of the build pipeline. Each of the five systems is its own SysML2 package (the
 `DemaConsulting.Rendering` model system is the `RenderingModel` package) containing a system
 part definition; every subsystem and unit is in its own uniquely named package
 (`<System>_<Name>`, for example `RenderingLayout_Engine`) that the system package imports; the
-OTS items are in the `OtsDependencies` package. The SysML2 model — not this diagram or prose — is the authoritative,
+runtime OTS item is in the `OtsDependencies` package and the OTS tools are in the `OtsTools` package. The SysML2
+model — not this diagram or prose — is the authoritative,
 machine-queryable source of structure. AI agents should query the SysML2 model directly
 (see the `sysml2tools-query` skill) rather than parsing this diagram before deep-diving into
 source code.
 
 Each system is drawn as an interconnection frame with its subsystem and unit parts nested inside. The
 Abstractions and Layout systems are shown first, then the Model system with the SVG and CanvasNet renderer
-systems, then the shared OTS items:
+systems, then the toolchain of OTS tools:
 
 ![Software Structure: Abstractions and Layout](SoftwareStructureView.svg)
 
 ![Software Structure: Model and Renderers](ModelAndRenderersView.svg)
 
-![Off-the-shelf (OTS) items](OtsView.svg)
+![Off-the-shelf (OTS) tools](ToolchainView.svg)
 
 The diagram below complements the structure view by showing the libraries in their run-time
 context: the calling application describes a diagram as a `LayoutGraph` in the core model, a
@@ -126,12 +127,14 @@ the `.Abstractions` contracts.
 layout algorithms, and renderers turn it into SVG, PNG, and JPEG output, and the layout
 algorithms and renderers implement the Abstractions contracts](architecture.svg)
 
-Most OTS software items are compliance, build, and documentation tooling consumed while building,
-verifying, and documenting the Rendering libraries, and are not linked into the delivered packages.
-CanvasNet is the one exception: it is a pure managed runtime library linked into the delivered
+OTS software items fall into two categories. The OTS tools are the compliance, build, test, and
+documentation tooling consumed while building, verifying, and documenting the Rendering libraries;
+they are the parts of the `Toolchain` and are not linked into the delivered packages. CanvasNet is
+the one runtime OTS item: a pure managed library linked into the delivered
 `DemaConsulting.Rendering.CanvasNet` package, with no native binary dependency or platform-specific
-native asset packages. Its integration design is described in the OTS Integration Design section
-and the per-item documents under `docs/design/ots/`.
+native asset packages, and drawn as a part of that system above. Their integration design is
+described in the OTS Integration Design section, `docs/design/ots/` (runtime) and
+`docs/design/ots/tools/` (tools).
 
 Package dependencies form an acyclic graph: `Abstractions` and `Layout` depend on the
 `Rendering` model; `Svg` and `CanvasNet` depend on the model and `Abstractions`; the model
@@ -155,9 +158,11 @@ each unit review carries only its own slice:
 
 OTS items sit parallel to the system folders and have no source code:
 
-- Requirements: `docs/reqstream/ots/{ots-name}.yaml` (kebab-case)
-- Design docs: `docs/design/ots.md` (integration index) plus `docs/design/ots/{ots-name}.md`
-- Verification: `docs/verification/ots/{ots-name}.md` (kebab-case)
+- Requirements: `docs/reqstream/ots/{ots-name}.yaml` (runtime) or `docs/reqstream/ots/tools/{tool-name}.yaml`
+  (tools), kebab-case
+- Design docs: `docs/design/ots.md` (integration index) plus `docs/design/ots/{ots-name}.md` or
+  `docs/design/ots/tools/{tool-name}.md`
+- Verification: `docs/verification/ots/{ots-name}.md` or `docs/verification/ots/tools/{tool-name}.md`
 
 The five systems map to these kebab-case folders:
 
