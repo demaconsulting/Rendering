@@ -176,7 +176,7 @@ package OtsTools {
     }
 
     part def XUnit {
-        doc /* OTS tool: xUnit v4 (xunit.v3) on Microsoft.Testing.Platform, the test framework of the test projects. */
+        doc /* OTS tool: xUnit (xunit.v3) on Microsoft.Testing.Platform, the test framework of the test projects. */
 
         metadata info : SoftwareInfo {
             designFiles = ("docs/design/ots/tools/xunit.md");

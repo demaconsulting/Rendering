@@ -187,11 +187,14 @@ jobs:
           /d:sonar.scanner.scanAll=false
 
       - name: Build
+        env:
+          VERSION: ${{ inputs.version }}
+        shell: bash
         run: >
           dotnet build
           --no-restore
           --configuration Release
-          --property:Version=${{ inputs.version }}
+          --property:Version="$VERSION"
 
       - name: Test
         # xUnit v4 tests run natively on Microsoft.Testing.Platform (MTP; see global.json), so the
@@ -208,11 +211,14 @@ jobs:
         # This also keeps each OS matrix build's results uniquely named, avoiding collisions when the
         # Build Documents job merges every matrix.os build's artifacts into one flat directory - the
         # OS-specific results-directory subfolder below is an additional safeguard for the same issue.
+        env:
+          VERSION: ${{ inputs.version }}
+        shell: bash
         run: >
           dotnet test
           --no-build
           --configuration Release
-          --property:Version=${{ inputs.version }}
+          --property:Version="$VERSION"
           --report-trx
           --report-trx-filename "${{ matrix.os }}_{asm}_{tfm}_{arch}.trx"
           --coverage
@@ -236,13 +242,16 @@ jobs:
           sonarscanner
 
       - name: Create Library Package
+        env:
+          VERSION: ${{ inputs.version }}
+        shell: bash
         run: >
           dotnet pack
           --no-build
           --no-restore
           --configuration Release
           --output packages
-          --property:PackageVersion=${{ inputs.version }}
+          --property:PackageVersion="$VERSION"
 
       # ApiMark packs the generated API documentation into each package; FileAssert checks the
       # packages as OTS evidence for ApiMark.
@@ -324,11 +333,14 @@ jobs:
       # Downstream projects: Add any additional analysis steps here.
 
       - name: Build
+        env:
+          VERSION: ${{ inputs.version }}
+        shell: bash
         run: >
           dotnet build
           --no-restore
           --configuration Release
-          --property:Version=${{ inputs.version }}
+          --property:Version="$VERSION"
 
       - name: Perform CodeQL Analysis
         uses: github/codeql-action/analyze@v4
@@ -445,10 +457,11 @@ jobs:
       - name: Generate Build Notes with BuildMark
         shell: bash
         env:
+          VERSION: ${{ inputs.version }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: >
           dotnet buildmark
-          --build-version ${{ inputs.version }}
+          --build-version "$VERSION"
           --report docs/build_notes/generated/build_notes.md
           --depth 1
 
@@ -473,11 +486,13 @@ jobs:
           cat docs/build_notes/generated/versions.md
 
       - name: Generate Build Notes HTML with Pandoc
+        env:
+          VERSION: ${{ inputs.version }}
         shell: bash
         run: >
           dotnet pandoc
           --defaults docs/build_notes/definition.yaml
-          --metadata version="${{ inputs.version }}"
+          --metadata version="$VERSION"
           --metadata date="$(date +'%Y-%m-%d')"
           --output docs/build_notes/generated/build_notes.html
 
@@ -538,12 +553,13 @@ jobs:
       - name: Generate SonarCloud Quality Report
         shell: bash
         env:
+          BRANCH: ${{ github.ref_name }}
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         run: >
           dotnet sonarmark
           --server https://sonarcloud.io
           --project-key demaconsulting_Rendering
-          --branch ${{ github.ref_name }}
+          --branch "$BRANCH"
           --token "$SONAR_TOKEN"
           --report docs/code_quality/generated/sonar-quality.md
           --depth 1
@@ -555,11 +571,13 @@ jobs:
           cat docs/code_quality/generated/sonar-quality.md
 
       - name: Generate Code Quality HTML with Pandoc
+        env:
+          VERSION: ${{ inputs.version }}
         shell: bash
         run: >
           dotnet pandoc
           --defaults docs/code_quality/definition.yaml
-          --metadata version="${{ inputs.version }}"
+          --metadata version="$VERSION"
           --metadata date="$(date +'%Y-%m-%d')"
           --output docs/code_quality/generated/quality.html
 
@@ -616,11 +634,13 @@ jobs:
           cat docs/code_review_report/generated/report.md
 
       - name: Generate Review Plan HTML with Pandoc
+        env:
+          VERSION: ${{ inputs.version }}
         shell: bash
         run: >
           dotnet pandoc
           --defaults docs/code_review_plan/definition.yaml
-          --metadata version="${{ inputs.version }}"
+          --metadata version="$VERSION"
           --metadata date="$(date +'%Y-%m-%d')"
           --output docs/code_review_plan/generated/plan.html
 
@@ -632,11 +652,13 @@ jobs:
           "docs/generated/Rendering Review Plan.pdf"
 
       - name: Generate Review Report HTML with Pandoc
+        env:
+          VERSION: ${{ inputs.version }}
         shell: bash
         run: >
           dotnet pandoc
           --defaults docs/code_review_report/definition.yaml
-          --metadata version="${{ inputs.version }}"
+          --metadata version="$VERSION"
           --metadata date="$(date +'%Y-%m-%d')"
           --output docs/code_review_report/generated/report.html
 
@@ -678,11 +700,13 @@ jobs:
           'docs/sysml2/views/design-views.sysml'
 
       - name: Generate Design HTML with Pandoc
+        env:
+          VERSION: ${{ inputs.version }}
         shell: bash
         run: >
           dotnet pandoc
           --defaults docs/design/definition.yaml
-          --metadata version="${{ inputs.version }}"
+          --metadata version="$VERSION"
           --metadata date="$(date +'%Y-%m-%d')"
           --output docs/design/generated/design.html
 
@@ -709,11 +733,13 @@ jobs:
         run: mkdir -p docs/verification/generated
 
       - name: Generate Verification HTML with Pandoc
+        env:
+          VERSION: ${{ inputs.version }}
         shell: bash
         run: >
           dotnet pandoc
           --defaults docs/verification/definition.yaml
-          --metadata version="${{ inputs.version }}"
+          --metadata version="$VERSION"
           --metadata date="$(date +'%Y-%m-%d')"
           --output docs/verification/generated/verification.html
 
@@ -740,11 +766,13 @@ jobs:
         run: mkdir -p docs/user_guide/generated
 
       - name: Generate User Guide HTML with Pandoc
+        env:
+          VERSION: ${{ inputs.version }}
         shell: bash
         run: >
           dotnet pandoc
           --defaults docs/user_guide/definition.yaml
-          --metadata version="${{ inputs.version }}"
+          --metadata version="$VERSION"
           --metadata date="$(date +'%Y-%m-%d')"
           --output docs/user_guide/generated/user_guide.html
 
@@ -804,11 +832,13 @@ jobs:
           --enforce
 
       - name: Generate Requirements HTML with Pandoc
+        env:
+          VERSION: ${{ inputs.version }}
         shell: bash
         run: >
           dotnet pandoc
           --defaults docs/requirements_doc/definition.yaml
-          --metadata version="${{ inputs.version }}"
+          --metadata version="$VERSION"
           --metadata date="$(date +'%Y-%m-%d')"
           --output docs/requirements_doc/generated/requirements.html
 
@@ -820,11 +850,13 @@ jobs:
           "docs/generated/Rendering Requirements.pdf"
 
       - name: Generate Trace Matrix HTML with Pandoc
+        env:
+          VERSION: ${{ inputs.version }}
         shell: bash
         run: >
           dotnet pandoc
           --defaults docs/requirements_report/definition.yaml
-          --metadata version="${{ inputs.version }}"
+          --metadata version="$VERSION"
           --metadata date="$(date +'%Y-%m-%d')"
           --output docs/requirements_report/generated/trace_matrix.html
 

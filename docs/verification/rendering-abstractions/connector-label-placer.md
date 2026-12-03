@@ -24,7 +24,7 @@ overload's result.
 
 ### Test Environment
 
-- **Framework**: xUnit v4 running under the .NET SDK on `net8.0`, `net9.0`, `net10.0`, and `net11.0`.
+- **Framework**: xUnit running under the .NET SDK on `net8.0`, `net9.0`, `net10.0`, and `net11.0`.
 - **Execution**: `dotnet test` invoked by `build.ps1` and by the CI pipeline.
 - **Test project**: `DemaConsulting.Rendering.Abstractions.Tests` (`ConnectorLabelPlacerTests.cs` and
   `ConnectorLabelPlacerObstacleTests.cs`).

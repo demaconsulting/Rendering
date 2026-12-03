@@ -14,7 +14,7 @@
   `DemaConsulting.Rendering.Svg`, `DemaConsulting.Rendering.CanvasNet` (libraries; no tool commands)
 - **dotnet**: `netstandard2.0;net8.0;net9.0;net10.0;net11.0` (CanvasNet: `net8.0;net9.0;net10.0;net11.0`); any
   .NET Standard 2.0 runtime (tests also run on `net481`), .NET 8 or later for the CanvasNet package
-- **tests**: `xUnit v4` (`xunit.v3` package), `Microsoft.Testing.Platform`, one test project per package with
+- **tests**: `xUnit` (`xunit.v3` package), `Microsoft.Testing.Platform`, one test project per package with
   `{Unit}Tests.cs` (`Engine/` for the layout engine), plus the `DemaConsulting.Rendering.Gallery` render tests
 - **naming**: `Rendering-{System}-{Item}-{Feature}` (OTS: `Rendering-OTS-{Item}-{Feature}`);
   `{Class}_{Method}_{Scenario}_{Result}`
@@ -120,11 +120,11 @@ applies these accepted exceptions on top of them:
 
 ## Microsoft.Testing.Platform Test Runner (`csharp-testing.md`)
 
-The test projects run xUnit v4 on Microsoft.Testing.Platform (MTP) rather than the VSTest host,
+The test projects run xUnit on Microsoft.Testing.Platform (MTP) rather than the VSTest host,
 as selected by `global.json` (`"test": { "runner": "Microsoft.Testing.Platform" }`). In place
 of the package references listed in `csharp-testing.md`:
 
-- Reference `xunit.v3` (xUnit v4, with built-in MTP support),
+- Reference `xunit.v3` (xUnit, with built-in MTP support),
   `Microsoft.Testing.Extensions.CodeCoverage` (coverage collector), and
   `Microsoft.Testing.Extensions.TrxReport` (adds `--report-trx`).
 - Set `<UseMicrosoftTestingPlatformRunner>true</UseMicrosoftTestingPlatformRunner>` so each

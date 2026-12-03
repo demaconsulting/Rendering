@@ -16,7 +16,8 @@ system file APIs inside its linked-file resolver (`DemaConsulting.CanvasNet.File
 Rendering renderers never call. Its only package dependency is `System.Numerics.Tensors`,
 which it uses as a SIMD helper.
 
-**Version**: `DemaConsulting.CanvasNet` `0.2.0-beta.16`, which ships `net8.0`, `net9.0`,
+**Version**: the `DemaConsulting.CanvasNet` version referenced in
+`src/DemaConsulting.Rendering.CanvasNet/DemaConsulting.Rendering.CanvasNet.csproj`. It ships `net8.0`, `net9.0`,
 `net10.0`, and `net11.0` assets, so each target framework of the renderer package binds to a
 matching CanvasNet asset.
 
@@ -30,13 +31,13 @@ compatibility problems this migration set out to resolve. CanvasNet is authored 
 organization (DemaConsulting), which allows the rendering libraries to depend on a raster backend
 whose roadmap and codec support can be directly influenced rather than depending on a third-party
 native binding. The trade-off accepted in choosing CanvasNet is a currently narrower codec surface
-(PNG and JPEG only - no WEBP encoder, unlike SkiaSharp) and a pre-1.0, beta-stage package with the
+(PNG and JPEG only - no WEBP encoder, unlike SkiaSharp) and a prerelease, beta-stage package with the
 corresponding API-stability caveats that implies; see *Rendering.CanvasNet Design* (Design
 Constraints) for how the WEBP-format gap is scoped as an intentional trade-off of this replacement
 rather than an oversight.
 
-**Maturity**: CanvasNet is currently pre-1.0 (a beta-series prerelease). Its public API surface may
-still change in a way that a stable 1.0+ release would not, so upgrades should be reviewed against
+**Maturity**: CanvasNet is currently a beta-series prerelease. Its public API surface may
+still change in a way that a stable release would not, so upgrades should be reviewed against
 CanvasNet's release notes rather than assumed to be purely additive.
 
 ### Features Used
@@ -71,7 +72,7 @@ and codec save call (`PngCodec.Save` or `JpegCodec.Save`). No CanvasNet global s
 every render call constructs its own drawing objects over a fresh `Surface`.
 
 **Linked-file access.** CanvasNet's linked-file access policy (`FileAccessPolicy`, whose default
-became unrestricted in the 0.2 beta series) governs only the files that SVG, OpenSCAD, Vega-Lite,
+is unrestricted) governs only the files that SVG, OpenSCAD, Vega-Lite,
 and document sources reference. The renderers draw a `LayoutTree` held in memory and use only the
 embedded font resource, so they open no files and pass no file-access policy; the policy default
 has no effect on this package, and its file-access behavior is unchanged.

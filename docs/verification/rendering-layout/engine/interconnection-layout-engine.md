@@ -14,7 +14,7 @@ handling, validation, and determinism are all measured on production output.
 
 #### Test Environment
 
-- **Framework**: xUnit v4 running on the .NET SDK.
+- **Framework**: xUnit running on the .NET SDK.
 - **Runner**: `dotnet test` invoked by `build.ps1` and the CI pipeline.
 - **Project**: `test/DemaConsulting.Rendering.Layout.Tests/Engine/InterconnectionLayoutEngineTests.cs`, plus
   `test/DemaConsulting.Rendering.Layout.Tests/BackEdgeEntryApproachTests.cs` (the back-edge entry approach

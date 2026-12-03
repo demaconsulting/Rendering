@@ -14,7 +14,7 @@ obstacle avoidance, and produced `LayoutLine` styling are all observed on real o
 
 ### Test Environment
 
-- **Framework**: xUnit v4 running on the .NET SDK.
+- **Framework**: xUnit running on the .NET SDK.
 - **Runner**: `dotnet test` invoked by `build.ps1` and the CI pipeline.
 - **Project**: `test/DemaConsulting.Rendering.Layout.Tests/ConnectorRouterTests.cs`, plus
   `Engine/RouteQualityTests.cs` (the route-quality measure) and
