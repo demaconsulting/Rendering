@@ -12,7 +12,7 @@ violations.
 - **Self-validation** (`--validate --results`) — runs SarifMark's built-in self-validation suite and
   writes a TRX result.
 - **SARIF-to-Markdown report generation** (`--sarif artifacts/csharp.sarif`, `--report`, `--heading`,
-  `--report-depth`) — reads the CodeQL SARIF file and renders a Markdown report into
+  `--depth`) — reads the CodeQL SARIF file and renders a Markdown report into
   `docs/code_quality/generated/`.
 - **Enforcement** — returns a non-zero exit code when the SARIF input contains reported issues.
 

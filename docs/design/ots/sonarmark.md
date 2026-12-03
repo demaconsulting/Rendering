@@ -12,7 +12,7 @@ compliance document.
 - **Self-validation** (`--validate --results`) — runs SonarMark's built-in self-validation suite and
   writes a TRX result.
 - **SonarCloud quality-report generation** (`--server https://sonarcloud.io`, `--project-key`,
-  `--branch`, `--token`, `--report`, `--report-depth`) — queries the SonarCloud quality gate, issues,
+  `--branch`, `--token`, `--report`, `--depth`) — queries the SonarCloud quality gate, issues,
   and hotspots and renders `docs/code_quality/generated/sonar-quality.md`.
 
 ### Integration Pattern
