@@ -15,6 +15,7 @@ namespace DemaConsulting.Rendering.Gallery;
 ///     paths — so a normal test run doubles as a real end-to-end rendering smoke test. Output goes to a
 ///     throwaway directory unless <c>RENDERING_GALLERY_DIR</c> selects the committed showcase folder.
 /// </summary>
+[Collection("Sequential")]
 public sealed class GalleryShowcaseTests
 {
     /// <summary>Minimum clear distance, in logical pixels, an end label's text keeps from other drawn content (4 px less estimate tolerance).</summary>
