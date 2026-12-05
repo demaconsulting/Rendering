@@ -174,7 +174,7 @@ public sealed class GalleryLayoutQualityTests
             return;
         }
 
-        var path = Path.Combine(GalleryOutput.ResolveDirectory(), GalleryCatalog.QualityMetricsMarkdown);
+        var path = Path.Join(GalleryOutput.ResolveDirectory(), GalleryCatalog.QualityMetricsMarkdown);
         Directory.CreateDirectory(Path.GetDirectoryName(path)!);
         File.WriteAllText(path, markdown, new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
         Assert.True(new FileInfo(path).Length > 0, $"Expected the metrics table to be non-empty: {path}");
