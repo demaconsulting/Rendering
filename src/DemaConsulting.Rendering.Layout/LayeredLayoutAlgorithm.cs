@@ -211,7 +211,6 @@ public sealed class LayeredLayoutAlgorithm : LayoutAlgorithmBase
         // sizes (Pass 2), so the packing/spacing stage always sees final sizes and never silently
         // overlaps a sibling positioned relative to a smaller Pass-1 footprint.
         (LayerResult Result,
-            Dictionary<int, (IReadOnlyList<Point2D> Waypoints, bool Reversed)> RoutesByEngineIndex,
             List<(
                 LayoutGraphEdge Edge,
                 int Source,
@@ -392,10 +391,10 @@ public sealed class LayeredLayoutAlgorithm : LayoutAlgorithmBase
                 RecordMarkerPitch(emission.Target, emission.Waypoints[^1], emission.Edge.TargetEnd);
             }
 
-            return (passResult, routes, emissionsLocal, sidePortsLocal, faceAnchorsLocal, endLabelPitchLocal);
+            return (passResult, emissionsLocal, sidePortsLocal, faceAnchorsLocal, endLabelPitchLocal);
         }
 
-        var (result, routesByEngineIndex, emissions, sidePorts, faceAnchors, endLabelPitch) = RunLayerPass(engineNodes);
+        var (result, emissions, sidePorts, faceAnchors, endLabelPitch) = RunLayerPass(engineNodes);
 
         // PortDistributor spreads a shaped node's ports over the face less ConnectorClearance at each end,
         // so a diamond face with 2+ anchors needs that trim on top of Total * pitch to honor its pitch
@@ -651,7 +650,7 @@ public sealed class LayeredLayoutAlgorithm : LayoutAlgorithmBase
         if (grownNodes != null)
         {
             engineNodes = grownNodes;
-            (result, routesByEngineIndex, emissions, sidePorts, faceAnchors, endLabelPitch) = RunLayerPass(engineNodes);
+            (result, emissions, sidePorts, faceAnchors, endLabelPitch) = RunLayerPass(engineNodes);
         }
 
         var nodes = new List<LayoutNode>(count + (emissions.Count * 2));
