@@ -726,13 +726,10 @@ public sealed partial class HierarchicalLayoutAlgorithm
         pending.Push(tree.Nodes);
         while (pending.Count > 0)
         {
-            foreach (var node in pending.Pop())
+            foreach (var box in pending.Pop().OfType<LayoutBox>())
             {
-                if (node is LayoutBox box)
-                {
-                    count++;
-                    pending.Push(box.Children);
-                }
+                count++;
+                pending.Push(box.Children);
             }
         }
 

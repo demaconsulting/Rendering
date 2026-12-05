@@ -139,12 +139,9 @@ internal static class HierarchyMergeRegionBuilder
             sink.Add(new ScopedBoundaryPort(scope, boundary));
         }
 
-        foreach (var node in scope.Nodes)
+        foreach (var node in scope.Nodes.Where(n => n.HasChildren))
         {
-            if (node.HasChildren)
-            {
-                CollectRecursive(node.Children, sink);
-            }
+            CollectRecursive(node.Children, sink);
         }
     }
 
