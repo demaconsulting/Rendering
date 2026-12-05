@@ -120,16 +120,16 @@ internal static class GalleryIndex
         var encoding = new UTF8Encoding(encoderShouldEmitUTF8Identifier: false);
         var written = new List<string>();
 
-        var topIndexPath = Path.Combine(rootDirectory, "README.md");
+        var topIndexPath = Path.Join(rootDirectory, "README.md");
         File.WriteAllText(topIndexPath, BuildTopIndex(), encoding);
         written.Add(topIndexPath);
 
         foreach (var group in GalleryCatalog.Groups)
         {
-            var groupDirectory = Path.Combine(rootDirectory, group.Folder);
+            var groupDirectory = Path.Join(rootDirectory, group.Folder);
             Directory.CreateDirectory(groupDirectory);
 
-            var groupPath = Path.Combine(groupDirectory, "README.md");
+            var groupPath = Path.Join(groupDirectory, "README.md");
             File.WriteAllText(groupPath, BuildGroupPage(group), encoding);
             written.Add(groupPath);
         }

@@ -48,7 +48,7 @@ internal static class GalleryWriter
         AssertMarkedEndsOnBoundaryOrPort(tree, fileName);
         LayoutGeometryAssert.AssertCanvasMarginsWithin(tree, name: fileName);
         LayoutGeometryAssert.AssertMarkersClearContainerBorders(tree, fileName);
-        var path = Path.Combine(GalleryOutput.ResolveDirectory(), fileName);
+        var path = Path.Join(GalleryOutput.ResolveDirectory(), fileName);
         Directory.CreateDirectory(Path.GetDirectoryName(path)!);
 
         using (var stream = File.Create(path))
@@ -72,7 +72,7 @@ internal static class GalleryWriter
     /// <param name="theme">The theme to render with.</param>
     public static void Svg(string fileName, LayoutTree tree, Theme theme)
     {
-        var path = Path.Combine(GalleryOutput.ResolveDirectory(), fileName);
+        var path = Path.Join(GalleryOutput.ResolveDirectory(), fileName);
         Directory.CreateDirectory(Path.GetDirectoryName(path)!);
 
         using (var stream = File.Create(path))
@@ -100,7 +100,7 @@ internal static class GalleryWriter
         AssertMarkedEndsOnBoundaryOrPort(tree, fileName);
         LayoutGeometryAssert.AssertCanvasMarginsWithin(tree, name: fileName);
         LayoutGeometryAssert.AssertMarkersClearContainerBorders(tree, fileName);
-        var path = Path.Combine(GalleryOutput.ResolveDirectory(), fileName);
+        var path = Path.Join(GalleryOutput.ResolveDirectory(), fileName);
         Directory.CreateDirectory(Path.GetDirectoryName(path)!);
 
         using (var stream = File.Create(path))
@@ -123,7 +123,7 @@ internal static class GalleryWriter
     /// <param name="theme">The theme to render with.</param>
     public static void Png(string fileName, LayoutTree tree, Theme theme)
     {
-        var path = Path.Combine(GalleryOutput.ResolveDirectory(), fileName);
+        var path = Path.Join(GalleryOutput.ResolveDirectory(), fileName);
         Directory.CreateDirectory(Path.GetDirectoryName(path)!);
 
         using (var stream = File.Create(path))
@@ -148,7 +148,7 @@ internal static class GalleryWriter
     public static void Jpeg(string fileName, LayoutGraph graph, Theme theme)
     {
         var tree = LayoutEngine.Layout(graph);
-        var path = Path.Combine(GalleryOutput.ResolveDirectory(), fileName);
+        var path = Path.Join(GalleryOutput.ResolveDirectory(), fileName);
         Directory.CreateDirectory(Path.GetDirectoryName(path)!);
 
         using (var stream = File.Create(path))

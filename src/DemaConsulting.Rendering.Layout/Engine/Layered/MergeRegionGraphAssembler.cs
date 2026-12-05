@@ -314,12 +314,9 @@ internal static class MergeRegionGraphAssembler
         var result = new Dictionary<LayoutGraphPort, (MergeRegionLevel Level, int NodeIndex)>();
         foreach (var (level, levelGraph) in levels)
         {
-            foreach (var crossing in levelGraph.Crossings)
+            foreach (var crossing in levelGraph.Crossings.Where(c => c.Face == HierarchyCrossingFace.External))
             {
-                if (crossing.Face == HierarchyCrossingFace.External)
-                {
-                    result[crossing.Boundary.Port] = (level, crossing.NodeIndex);
-                }
+                result[crossing.Boundary.Port] = (level, crossing.NodeIndex);
             }
         }
 

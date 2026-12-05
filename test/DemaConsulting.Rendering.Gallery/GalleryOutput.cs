@@ -40,7 +40,7 @@ internal static class GalleryOutput
     {
         var configured = Environment.GetEnvironmentVariable(DirectoryEnvironmentVariable);
         var directory = string.IsNullOrWhiteSpace(configured)
-            ? Path.Combine(AppContext.BaseDirectory, "gallery-output")
+            ? Path.Join(AppContext.BaseDirectory, "gallery-output")
             : configured;
 
         Directory.CreateDirectory(directory);

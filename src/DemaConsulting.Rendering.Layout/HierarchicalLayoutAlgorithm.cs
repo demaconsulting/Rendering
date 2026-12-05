@@ -527,13 +527,10 @@ public sealed partial class HierarchicalLayoutAlgorithm : LayoutAlgorithmBase
     /// <param name="containers">Receives the containers.</param>
     private static void CollectContainers(LayoutGraph graph, HashSet<LayoutGraphNode> containers)
     {
-        foreach (var node in graph.Nodes)
+        foreach (var node in graph.Nodes.Where(n => n.HasChildren))
         {
-            if (node.HasChildren)
-            {
-                containers.Add(node);
-                CollectContainers(node.Children, containers);
-            }
+            containers.Add(node);
+            CollectContainers(node.Children, containers);
         }
     }
 

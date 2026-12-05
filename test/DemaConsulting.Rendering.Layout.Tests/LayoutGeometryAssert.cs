@@ -353,13 +353,10 @@ internal static class LayoutGeometryAssert
 
     private static void CollectBoxes(IReadOnlyList<LayoutNode> nodes, List<LayoutBox> boxes)
     {
-        foreach (var node in nodes)
+        foreach (var box in nodes.OfType<LayoutBox>())
         {
-            if (node is LayoutBox box)
-            {
-                boxes.Add(box);
-                CollectBoxes(box.Children, boxes);
-            }
+            boxes.Add(box);
+            CollectBoxes(box.Children, boxes);
         }
     }
 
