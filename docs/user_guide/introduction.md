@@ -50,6 +50,30 @@ dotnet add package DemaConsulting.Rendering.Svg
 
 Installing a renderer or the layout package transitively brings in the model and abstractions.
 
+## Package Contents
+
+Each package has a focused role:
+
+- **`DemaConsulting.Rendering`** — the layout model: the `LayoutTree` IR, the property system, and the input
+  `LayoutGraph`.
+- **`DemaConsulting.Rendering.Abstractions`** — the SPI: `LayoutAlgorithmBase` and `IRenderer`, the algorithm and
+  renderer registries, `Theme`, and text metrics.
+- **`DemaConsulting.Rendering.Layout`** — the layout algorithms: the layered pipeline, the bundled algorithms, and
+  the `LayoutEngine` facade.
+- **`DemaConsulting.Rendering.Svg`** — the SVG renderer, with zero external dependencies.
+- **`DemaConsulting.Rendering.CanvasNet`** — the CanvasNet raster renderers (PNG and JPEG), with an embedded
+  Noto Sans font.
+
+Package dependencies form an acyclic graph: `Abstractions` and `Layout` depend on the model; `Svg` and
+`CanvasNet` depend on the model and `Abstractions`; the model depends on nothing.
+
+## Supported Frameworks
+
+Every package targets .NET 8, 9, 10, and 11. The model, abstractions, layout, and SVG packages also target
+.NET Standard 2.0 (tested on .NET Framework 4.8.1) with no external dependencies on that target, so a Roslyn
+analyzer or source generator can reference them and lay out and emit SVG diagrams at compile time. The CanvasNet
+raster package is deliberately excluded, because the CanvasNet package does not support .NET Standard 2.0.
+
 # Core Concepts
 
 - **`LayoutGraph`** — the *unplaced* input: sized `LayoutGraphNode` boxes and directed
