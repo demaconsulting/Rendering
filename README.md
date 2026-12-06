@@ -41,7 +41,8 @@ Rendering provides:
 
 ## Installation
 
-Requires .NET 8 or later, or .NET Framework 4.8.1 or later (via the .NET Standard 2.0 build).
+Targets .NET Standard 2.0 and .NET 8 or later (the CanvasNet raster package targets .NET 8 or later only);
+tested on .NET Framework 4.8.1 and .NET 8 or later.
 Install the layout engine and the SVG renderer:
 
 ```bash
