@@ -31,14 +31,12 @@ compatibility problems this migration set out to resolve. CanvasNet is authored 
 organization (DemaConsulting), which allows the rendering libraries to depend on a raster backend
 whose roadmap and codec support can be directly influenced rather than depending on a third-party
 native binding. The trade-off accepted in choosing CanvasNet is a currently narrower codec surface
-(PNG and JPEG only - no WEBP encoder, unlike SkiaSharp) and a prerelease, beta-stage package with the
-corresponding API-stability caveats that implies; see *Rendering.CanvasNet Design* (Design
+(PNG and JPEG only - no WEBP encoder, unlike SkiaSharp); see *Rendering.CanvasNet Design* (Design
 Constraints) for how the WEBP-format gap is scoped as an intentional trade-off of this replacement
 rather than an oversight.
 
-**Maturity**: CanvasNet is currently a beta-series prerelease. Its public API surface may
-still change in a way that a stable release would not, so upgrades should be reviewed against
-CanvasNet's release notes rather than assumed to be purely additive.
+**Maturity**: CanvasNet is a stable release. Upgrades should still be reviewed against
+CanvasNet's release notes before the dependency version is raised.
 
 ### Features Used
 
