@@ -37,6 +37,7 @@ The following OTS items are also covered:
 - **ReqStream** — requirements traceability tool
 - **ReviewMark** — file review enforcement tool
 - **SarifMark** — SARIF report conversion tool
+- **SbomMark** — package SBOM generation and checking tool
 - **CanvasNet** — pure managed raster graphics library (surface drawing and PNG/JPEG encoding)
 - **SonarMark** — SonarCloud quality report tool
 - **SysML2Tools** — SysML2 architecture-model linting and view-rendering tool

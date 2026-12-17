@@ -44,21 +44,41 @@ CanvasNet is used for PNG and JPEG rendering (MIT license, copyright DEMA Consul
     <!-- Polyfill Configuration -->
     <PolyArgumentExceptions>true</PolyArgumentExceptions>
 
-    <!-- SBOM Configuration -->
-    <GenerateSBOM>true</GenerateSBOM>
-    <SBOMPackageName>$(PackageId)</SBOMPackageName>
-    <SBOMPackageVersion>$(Version)</SBOMPackageVersion>
-    <SBOMPackageSupplier>Organization: $(Company)</SBOMPackageSupplier>
+    <!-- SBOM Configuration: SbomMark embeds a CycloneDX 1.6 and an SPDX 2.3 SBOM in the package on 'dotnet pack';
+         the package identity comes from the nuspec and the supplier defaults to the authors.
+         Pack evaluates the NTIA 2021 profile, the same gate that CI applies with 'sbommark check'; CI reports the
+         BSI TR-03183-2 status separately, for information only.
+         SbomMarkDecorationFile names two files, applied in order: ..\sbom-decoration.yaml credits the author of the
+         source-only Polyfill package, whose nuspec names only the package as its author, and
+         sbom-fonts-decoration.yaml describes the Noto Sans fonts that the assembly embeds. -->
+    <SbomMarkConformance>ntia-2021</SbomMarkConformance>
+    <SbomMarkDecorationFile>..\sbom-decoration.yaml;sbom-fonts-decoration.yaml</SbomMarkDecorationFile>
   </PropertyGroup>
 
   <!-- Build Tool Dependencies -->
   <ItemGroup>
-    <PackageReference Include="Microsoft.Sbom.Targets" Version="4.1.13" PrivateAssets="All" />
+    <PackageReference Include="DemaConsulting.SbomMark.MSBuild" Version="0.1.4" PrivateAssets="all" />
     <PackageReference Include="Polyfill" Version="11.4.5" PrivateAssets="All" />
     <PackageReference Include="Microsoft.SourceLink.GitHub" Version="10.0.403" PrivateAssets="All" />
     <PackageReference Include="DemaConsulting.ApiMark.MSBuild" Version="0.5.12" PrivateAssets="All" />
     <PackageReference Include="DemaConsulting.CanvasNet" Version="0.2.0" />
   </ItemGroup>
+
+  <!-- Reviewed license conclusions of the shipped third-party packages (Polyfill is source-only and compiled in).
+       DemaConsulting.CanvasNet has no item on purpose: it declares MIT but its package also carries the license
+       texts of the Liberation and Noto fonts that it bundles (SIL Open Font License 1.1), so the declared license
+       understates it and the conclusion is left to the owner. -->
+  <ItemGroup Label="Reviewed license conclusions (license register 2026-12-13)">
+    <SbomMarkConclude Include="Polyfill" Version="[11.0.0, 12.0.0)" Declared="MIT"
+                      License="MIT" Reason="nuspec MIT expression; upstream license.txt at 11.4.5 (MIT text); source-only reviewed 2026-12-13" />
+    <SbomMarkConclude Include="System.Numerics.Tensors" Version="[10.0.0, 11.0.0)" Declared="MIT"
+                      License="MIT" Reason="nuspec MIT expression; upstream LICENSE.TXT at package commit (MIT text) reviewed 2026-12-16" />
+  </ItemGroup>
+
+  <!-- A stale review (SBM3046 or SBM3049) stays a visible warning, so that a dependency bump is not a failed build -->
+  <PropertyGroup>
+    <WarningsNotAsErrors>$(WarningsNotAsErrors);SBM3046;SBM3049</WarningsNotAsErrors>
+  </PropertyGroup>
 
   <!-- Project References -->
   <ItemGroup>
