@@ -1,0 +1,28 @@
+---
+schema: sbommark-decoration/1
+# The Noto Sans fonts that the assembly embeds (Fonts/NotoSans-Regular.ttf, -Bold.ttf, -Italic.ttf and
+# -BoldItalic.ttf). The restore graph cannot show them: they are compiled into the assembly as embedded resources,
+# so they have no package of their own. The evidence is in the fonts themselves: the name table of each file gives
+# version 2.015, the copyright "2022 The Noto Project Authors" and the SIL Open Font License 1.1, and Fonts/OFL.txt
+# (also packed at content/Fonts/OFL.txt) is the license text. The embedded resources have the kind "data" and, like
+# every embedded resource, no file of their own, so the component lists no file.
+components:
+  - id: noto-sans
+    name: "Noto Sans"
+    version: "2.015"
+    kind: data
+    purl: "pkg:generic/noto-sans@2.015"
+    supplier: {organization: "The Noto Project Authors", url: "https://github.com/notofonts/latin-greek-cyrillic"}
+    manufacturer: {organization: "The Noto Project Authors", url: "https://github.com/notofonts/latin-greek-cyrillic"}
+    homepage: "https://github.com/notofonts/latin-greek-cyrillic"
+    source: "https://github.com/notofonts/latin-greek-cyrillic"
+    copyright: "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)"
+    description: >-
+      The Regular, Bold, Italic and Bold Italic styles of the Noto Sans font (version 2.015), embedded as
+      resources of the assembly so that raster output is identical on every platform; licensed under the SIL Open
+      Font License 1.1, whose text ships with the package.
+    license: "OFL-1.1"
+    concluded-license: "OFL-1.1"
+    dependencies-complete: true
+relationships:
+  - {from: subject, type: contains, to: noto-sans, comment: "Compiled into the assembly as the embedded resources NotoSans-Regular.ttf, NotoSans-Bold.ttf, NotoSans-Italic.ttf and NotoSans-BoldItalic.ttf"}

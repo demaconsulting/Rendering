@@ -47,6 +47,7 @@ covered (their internal design is out of scope):
 - **ReqStream** — requirements traceability tool
 - **ReviewMark** — file review enforcement tool
 - **SarifMark** — SARIF report conversion tool
+- **SbomMark** — package SBOM generation and checking tool
 - **SonarMark** — SonarCloud quality report tool
 - **SysML2Tools** — SysML2 architecture-model linting and view-rendering tool
 - **VersionMark** — tool-version documentation tool
