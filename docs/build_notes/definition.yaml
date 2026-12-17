@@ -6,6 +6,11 @@ input-files:
   - docs/build_notes/title.txt
   - docs/build_notes/introduction.md
   - docs/build_notes/generated/build_notes.md
+  - docs/build_notes/generated/sbom-rendering.md
+  - docs/build_notes/generated/sbom-abstractions.md
+  - docs/build_notes/generated/sbom-layout.md
+  - docs/build_notes/generated/sbom-svg.md
+  - docs/build_notes/generated/sbom-canvasnet.md
   - docs/build_notes/generated/versions.md
 template: template.html
 table-of-contents: true
