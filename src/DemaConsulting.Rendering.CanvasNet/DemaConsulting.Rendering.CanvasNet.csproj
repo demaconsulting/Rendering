@@ -65,14 +65,13 @@ CanvasNet is used for PNG and JPEG rendering (MIT license, copyright DEMA Consul
   </ItemGroup>
 
   <!-- Reviewed license conclusions of the shipped third-party packages (Polyfill is source-only and compiled in).
-       DemaConsulting.CanvasNet has no item on purpose: it declares MIT but its package also carries the license
-       texts of the Liberation and Noto fonts that it bundles (SIL Open Font License 1.1), so the declared license
-       understates it and the conclusion is left to the owner. -->
+       DemaConsulting.CanvasNet and System.Numerics.Tensors have no item on purpose, so their conclusion is left to
+       the owner: DemaConsulting.CanvasNet declares MIT but its package also carries the license texts of the
+       Liberation and Noto fonts that it bundles (SIL Open Font License 1.1), and System.Numerics.Tensors declares MIT
+       but compiled code of it is derived from amd/aocl-libm-ose (BSD-3-Clause). -->
   <ItemGroup Label="Reviewed license conclusions (license register 2026-12-13)">
     <SbomMarkConclude Include="Polyfill" Version="[11.0.0, 12.0.0)" Declared="MIT"
                       License="MIT" Reason="nuspec MIT expression; upstream license.txt at 11.4.5 (MIT text); source-only reviewed 2026-12-13" />
-    <SbomMarkConclude Include="System.Numerics.Tensors" Version="[10.0.0, 11.0.0)" Declared="MIT"
-                      License="MIT" Reason="nuspec MIT expression; upstream LICENSE.TXT at package commit (MIT text) reviewed 2026-12-16" />
   </ItemGroup>
 
   <!-- A stale review (SBM3046 or SBM3049) stays a visible warning, so that a dependency bump is not a failed build -->
