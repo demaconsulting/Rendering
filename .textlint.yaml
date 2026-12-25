@@ -59,6 +59,7 @@ words:
   - distinguishability
   - edgerouting
   - façade
+  - fileshare
   - Gantt
   - Hanan
   - hdir
@@ -72,8 +73,10 @@ words:
   - nestings
   - netstandard
   - pathfinding
+  - pdfa
   - posis
   - Precomputes
+  - printmark
   - sarif
   - Sarif
   - SARIF
@@ -84,6 +87,7 @@ words:
   - selfloop
   - Sensmetry
   - Setext
+  - slnx
   - settability
   - shopt
   - snupkg
@@ -100,6 +104,7 @@ words:
   - Unwidened
   - vdir
   - venv
+  - Visio
   - yamlfix
 
 # Exclude common build artifacts, dependencies, and vendored third-party code
