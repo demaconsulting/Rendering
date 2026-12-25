@@ -21,7 +21,7 @@ SonarMark is installed as a .NET local tool via `.config/dotnet-tools.json` and 
 `dotnet sonarmark` from the code-quality steps of `.github/workflows/build.yaml`. It runs after the
 SonarScanner analysis has published results to SonarCloud; self-validation runs first (writing
 `artifacts/sonarmark-self-validation.trx`), then the report step retrieves the analysis for the current
-branch using the `SONAR_TOKEN` secret and emits the Sonar quality Markdown, which Pandoc and WeasyPrint
-compile into the code quality document. Its inputs are the SonarCloud project key, branch, and API
+branch using the `SONAR_TOKEN` secret and emits the Sonar quality Markdown, which PrintMark
+compiles into the code quality document. Its inputs are the SonarCloud project key, branch, and API
 token; its output is written to the code-quality `generated/` folder. SonarMark is not referenced by the
 delivered Rendering packages.

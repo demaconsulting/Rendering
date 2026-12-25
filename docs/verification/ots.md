@@ -16,8 +16,8 @@ verified through evidence produced in CI rather than through bespoke test suites
   expose a `--validate` mode that runs a built-in self-validation suite and writes a TRX result (for
   example, `dotnet reqstream --validate --results artifacts/reqstream-self-validation.trx`).
   ReqStream then traces those TRX results against the OTS requirements in `requirements.yaml`.
-- **Generated-output assertion** — tools without a self-validation suite are verified through
-  FileAssert checks of their output: the generated HTML and PDF documents (Pandoc, WeasyPrint), the
+- **Generated-output assertion** — tools without a self-validation suite in this pipeline are verified through
+  FileAssert checks of their output: the generated PDF documents (PrintMark), the
   `api/` documentation in every NuGet package (ApiMark), the embedded CycloneDX and SPDX SBOMs of every package
   (SbomMark, which `sbommark verify` and `sbommark check` also cover on every package CI builds), and the
   `report-task.txt` file that records

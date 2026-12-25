@@ -24,7 +24,7 @@ violations.
 SarifMark is installed as a .NET local tool via `.config/dotnet-tools.json` and invoked as
 `dotnet sarifmark` from the code-quality steps of `.github/workflows/build.yaml`. Self-validation runs
 first (writing `artifacts/sarifmark-self-validation.trx`), then the report step consumes the CodeQL
-SARIF artifact and emits the CodeQL analysis Markdown, which Pandoc and WeasyPrint compile into the code
+SARIF artifact and emits the CodeQL analysis Markdown, which PrintMark compiles into the code
 quality document:
 
 ```bash

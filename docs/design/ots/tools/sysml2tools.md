@@ -33,8 +33,8 @@ dotnet sysml2tools render `
   'docs/sysml2/views/design-views.sysml'
 ```
 
-immediately before Pandoc compiles the Design document. FileAssert then asserts that each declared
-view's rendered SVG file exists in `docs/design/generated/` and is well-formed XML, before Pandoc
-embeds it in the compiled document. Each invocation is a stateless CLI run with no configuration
+immediately before PrintMark compiles the Design document. FileAssert then asserts that each declared
+view's rendered SVG file exists in `docs/design/generated/` and is well-formed XML, before PrintMark
+draws it in the compiled document. Each invocation is a stateless CLI run with no configuration
 object beyond its command-line arguments. SysML2Tools is not referenced by the delivered Rendering
 packages.

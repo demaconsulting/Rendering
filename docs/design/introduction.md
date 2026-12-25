@@ -43,7 +43,7 @@ covered (their internal design is out of scope):
 
 - **BuildMark** — build-notes documentation tool
 - **FileAssert** — document assertion tool
-- **Pandoc** — Markdown-to-HTML conversion tool
+- **PrintMark** — Markdown-to-PDF document compiler
 - **ReqStream** — requirements traceability tool
 - **ReviewMark** — file review enforcement tool
 - **SarifMark** — SARIF report conversion tool
@@ -51,7 +51,6 @@ covered (their internal design is out of scope):
 - **SonarMark** — SonarCloud quality report tool
 - **SysML2Tools** — SysML2 architecture-model linting and view-rendering tool
 - **VersionMark** — tool-version documentation tool
-- **WeasyPrint** — HTML-to-PDF conversion tool
 - **xUnit** — unit-testing framework
 
 The following topics are explicitly excluded:
