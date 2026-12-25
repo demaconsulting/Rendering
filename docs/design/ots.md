@@ -26,10 +26,10 @@ OTS Software Items
 └── Tools
     ├── ApiMark        — API documentation packed into each NuGet package
     ├── BuildMark      — build-notes documentation from GitHub Actions metadata
-    ├── CanvasNet Tool — diagram rendering for the documents (Pandoc filter) and the hero image
+    ├── CanvasNet Tool — README hero image drawing and comparison
     ├── FileAssert     — generated-file assertion tool
     ├── LintMark       — Markdown linting and auto-fix
-    ├── Pandoc         — Markdown-to-HTML conversion
+    ├── PrintMark      — Markdown-to-PDF (PDF/A-3u, tagged PDF/UA) document compilation
     ├── ReqStream      — requirements traceability and enforcement
     ├── ReviewMark     — file-review plan, report, and enforcement
     ├── SarifMark      — CodeQL SARIF-to-Markdown conversion
@@ -39,7 +39,6 @@ OTS Software Items
     ├── SysML2Tools    — SysML2 architecture-model linting and view rendering
     ├── TextLint       — spell checking
     ├── VersionMark    — tool-version capture and publishing
-    ├── WeasyPrint     — HTML-to-PDF (PDF/A) conversion
     ├── xUnit          — unit-testing framework
     └── YamlLint       — YAML linting and auto-fix
 ```
@@ -51,14 +50,12 @@ Pattern. This document covers the shared integration strategy.
 
 The OTS items fall into four consumption models:
 
-- **.NET local tools** — BuildMark, the CanvasNet tool, FileAssert, LintMark, Pandoc, ReqStream,
+- **.NET local tools** — BuildMark, the CanvasNet tool, FileAssert, LintMark, PrintMark, ReqStream,
   ReviewMark, SarifMark, SbomMark, SonarMark, SonarScanner for .NET, SysML2Tools, TextLint, VersionMark,
-  WeasyPrint, and YamlLint are installed as local .NET tools through the `.config/dotnet-tools.json`
+  and YamlLint are installed as local .NET tools through the `.config/dotnet-tools.json`
   manifest and restored with `dotnet tool restore`. They are invoked as `dotnet {tool}` commands from
   the CI workflows (`.github/workflows/build.yaml` and `release.yaml`), from `lint.ps1` (the lint
-  subset), and from `fix.ps1` (the auto-fixers, run locally only). The Pandoc and WeasyPrint tools are
-  DemaConsulting distributions (`DemaConsulting.PandocTool`, `DemaConsulting.WeasyPrintTool`) that
-  package the underlying converters as .NET tools.
+  subset), and from `fix.ps1` (the auto-fixers, run locally only).
 - **Build-time MSBuild package** — ApiMark (`DemaConsulting.ApiMark.MSBuild`) and SbomMark
   (`DemaConsulting.SbomMark.MSBuild`, which is also a .NET local tool) are private package
   references of each library project that generate and pack the API documentation and the SBOMs during the build.
@@ -72,7 +69,8 @@ The OTS items fall into four consumption models:
 
 Configuration is file-driven: the tools read repository configuration such as `requirements.yaml`,
 `.reviewmark.yaml`, `.versionmark.yaml`, `.yamllint.yaml`, `.lintmark.yaml`, `.textlint.yaml`, and the
-per-collection Pandoc `definition.yaml` manifests, and they write their output into `generated/`
+per-collection PrintMark `printmark.yaml` projects (styled by the shared theme in `docs/theme/`), and they write
+their output into `generated/`
 folders and `artifacts/` TRX files. Compliance tools that support an `--enforce` mode (ReqStream,
 ReviewMark, SarifMark) can fail the build when a compliance condition is not met. CI only lints and
 fails on findings; it never repairs files.
@@ -83,8 +81,8 @@ Each OTS tool is verified by evidence produced in CI. Most expose a `--validate`
 built-in self-validation suite and writes a TRX result (for example,
 `dotnet reqstream --validate --results artifacts/reqstream-self-validation.trx`); ReqStream then
 traces those TRX results against the OTS requirements in `requirements.yaml`. Tools without a
-self-validation suite are verified through FileAssert checks of their output: the generated HTML and
-PDF documents (Pandoc, WeasyPrint), the API documentation and the embedded SBOMs in the NuGet packages (ApiMark,
+self-validation suite in this pipeline are verified through FileAssert checks of their output: the generated PDF
+documents (PrintMark), the API documentation and the embedded SBOMs in the NuGet packages (ApiMark,
 SbomMark), and the
 analysis task recorded by SonarScanner. xUnit is verified by the repository's own passing tests. The
 runtime CanvasNet library is verified by the repository's renderer tests that exercise it directly.

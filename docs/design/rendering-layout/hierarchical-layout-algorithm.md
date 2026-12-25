@@ -397,8 +397,8 @@ inflated and noisy):
 
 The time of the full effort (E up to 10) is seconds and grows quickly with the connector count; from 15 connectors
 the scope is routed at the reduced effort and the time drops to milliseconds, then grows by 2.5 to 4 times per
-doubling of E: about E<sup>1.7</sup> from 80 to 640 connectors on this loaded machine (the exponent between two
-doublings ranges from 1.3 to 2.0 with the load; on a quiet moment single runs gave about E<sup>1.5</sup>). That is well
+doubling of E: about $E^{1.7}$ from 80 to 640 connectors on this loaded machine (the exponent between two
+doublings ranges from 1.3 to 2.0 with the load; on a quiet moment single runs gave about $E^{1.5}$). That is well
 below the cube it was (and below a quadratic), but it is **not linear**. The remaining terms that grow faster than
 linearly are that each search weighs every routed line in its cost and that the window around a connector holds more
 hard obstacles as the scope spreads over a larger canvas. (During development the work units the budget counts were

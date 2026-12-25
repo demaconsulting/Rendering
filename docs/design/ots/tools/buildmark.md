@@ -23,6 +23,6 @@ BuildMark is installed as a .NET local tool via `.config/dotnet-tools.json` and 
 `dotnet tool restore`. It is invoked as `dotnet buildmark` from the documentation-build job of
 `.github/workflows/build.yaml`. Self-validation runs first (writing
 `artifacts/buildmark-self-validation.trx`), then the report step generates the build-notes Markdown,
-which Pandoc converts to HTML and WeasyPrint renders to a PDF/A artifact. It reads GitHub Actions
+which PrintMark compiles into the Build Notes PDF/A artifact. It reads GitHub Actions
 environment metadata and the repository's Git history as input and writes into the
 `docs/build_notes/generated/` folder. BuildMark is not referenced by the delivered Rendering packages.

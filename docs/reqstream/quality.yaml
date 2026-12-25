@@ -73,20 +73,18 @@ sections:
 
       - id: Rendering-Quality-DocumentationGeneration
         title: >-
-          The repository shall rely on Pandoc, WeasyPrint, the CanvasNet tool, and ApiMark to
-          generate HTML, PDF, and API documentation.
+          The repository shall rely on PrintMark, the CanvasNet tool, and ApiMark to generate its PDF
+          documentation, its README hero image, and the API documentation packed into each NuGet package.
         tags: [quality]
         justification: |
-          Documentation generation depends on Pandoc's format conversion, WeasyPrint's PDF
-          rendering, the CanvasNet tool's diagram rendering, and ApiMark's API documentation
-          packed into each NuGet package. This grouping requirement links those OTS
-          requirements to the quality root so they participate in orphan detection
-          without being falsely reported as disconnected from rendering
-          functionality.
+          Documentation generation depends on PrintMark's compilation of Markdown to PDF, which
+          draws the pictures of the documents itself, the CanvasNet tool's drawing and comparison
+          of the README hero image, and ApiMark's API documentation packed into each NuGet
+          package. This grouping requirement links those OTS requirements to the quality root so
+          they participate in orphan detection without being falsely reported as disconnected
+          from rendering functionality.
         children:
-          - Rendering-OTS-Pandoc
-          - Rendering-OTS-WeasyPrint
-          - Rendering-OTS-CanvasNetTool-PandocFilter
+          - Rendering-OTS-PrintMark
           - Rendering-OTS-CanvasNetTool-Render
           - Rendering-OTS-ApiMark
 

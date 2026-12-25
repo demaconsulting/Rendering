@@ -286,17 +286,17 @@ engine.Keyword = "part def";
 engine.Compartments = [new LayoutCompartment("ports", ["intake", "exhaust"])];
 ```
 
-Only the node's `Width`/`Height` affect layout placement — a caller is responsible for sizing a node
-large enough to fit its keyword line and compartment rows (see `BoxMetrics.TitleAreaHeight` and the
-per-compartment row heights in `DemaConsulting.Rendering.Abstractions`); no leaf algorithm grows a
-box to fit compartment/child content. The one exception is `LayeredLayoutAlgorithm`, which emits a
-node's `Width`/`Height` as `max(caller-supplied, computed minimum)`, growing — never shrinking —
-past a caller-supplied size only far enough to simultaneously fit the node's own title and its
-reserved port-label content insets (`ContentInsetLeft/Right/Top/Bottom`); this floor exists purely
-to prevent a title/port-label collision the caller has no visibility into (the insets are themselves
-auto-computed from port labels), and does not extend to compartment or child sizing, which remains
-entirely caller/child-driven as before. The
-[gallery's "Box appearance" diagram](../gallery/README.md) shows a complete, rendered example.
+Only the node's `Width`/`Height` affect layout placement — a caller is responsible for sizing a node large enough to fit
+its keyword line and compartment rows (see `BoxMetrics.TitleAreaHeight` and the per-compartment row heights in
+`DemaConsulting.Rendering.Abstractions`); no leaf algorithm grows a box to fit compartment/child content. The one
+exception is `LayeredLayoutAlgorithm`, which emits a node's `Width`/`Height` as
+`max(caller-supplied, computed minimum)`, growing — never shrinking — past a caller-supplied size only far enough to
+simultaneously fit the node's own title and its reserved port-label content insets
+(`ContentInsetLeft/Right/Top/Bottom`); this floor exists purely to prevent a title/port-label collision the caller has
+no visibility into (the insets are themselves auto-computed from port labels), and does not extend to compartment or
+child sizing, which remains entirely caller/child-driven as before. The
+[gallery's "Box appearance" diagram](https://github.com/demaconsulting/Rendering/blob/main/docs/gallery/README.md) shows
+a complete, rendered example.
 
 When a container node (one with `Children`) also carries a `Label`, `HierarchicalLayoutAlgorithm`
 reserves a title band above its children so the label never overlaps the nested content. By default
@@ -357,10 +357,10 @@ action.Compartments =
 ```
 
 Sizing rules are unchanged: a caller still sizes each node to fit its content. The one addition is
-`BoxMetrics.TitleAreaHeight(LayoutBox, Theme)`, which accounts for an in-tab folder name (such a
-folder counts no name line in its body). The
-[gallery's "Box appearance via the input graph" diagram](../gallery/README.md) shows the appearance
-set once on the input graph.
+`BoxMetrics.TitleAreaHeight(LayoutBox, Theme)`, which accounts for an in-tab folder name (such a folder counts no name
+line in its body). The
+[gallery's "Box appearance via the input graph" diagram](https://github.com/demaconsulting/Rendering/blob/main/docs/gallery/README.md)
+shows the appearance set once on the input graph.
 
 ## Configuring layout with options
 
@@ -429,18 +429,17 @@ single rendered connector and suppress the collapsed edges' own labels; set `Mer
 graph.Set(CoreOptions.MergeParallelEdges, false);
 ```
 
-Each node's `ContentInsetLeft`/`ContentInsetRight` margins (reserved so port labels never overlap
-the box's own content) are auto-computed by a built-in, dependency-free heuristic driven by
-`CoreOptions.AssumedFontSize` — no configuration is required. When 2 or more parallel edges sharing
-a face carry a midpoint label (for example `MergeParallelEdges = false` with several labeled
-connectors between the same pair of boxes), the owning box's size auto-grows — never shrinks — just
-enough that each label lands on its own line instead of being nudged aside to avoid overlapping an
-adjacent label. This auto-grow is axis-aware and follows the flow `Direction`: for a `Right`/`Left`
-flow (connectors attach to the Left/Right faces, spread vertically) the box's **height** grows to
-fit each label's height; for a `Down`/`Up` flow (connectors attach to the Top/Bottom faces, spread
-horizontally) the box's **width** grows to fit each label's actual rendered width instead. The
-[gallery's "Parallel edges and named ports" diagrams](../gallery/README.md) show complete, rendered
-examples of preserved vs. merged parallel edges, horizontal vs. vertical port placement, and the
+Each node's `ContentInsetLeft`/`ContentInsetRight` margins (reserved so port labels never overlap the box's own content)
+are auto-computed by a built-in, dependency-free heuristic driven by `CoreOptions.AssumedFontSize` — no configuration is
+required. When 2 or more parallel edges sharing a face carry a midpoint label (for example `MergeParallelEdges = false`
+with several labeled connectors between the same pair of boxes), the owning box's size auto-grows — never shrinks — just
+enough that each label lands on its own line instead of being nudged aside to avoid overlapping an adjacent label. This
+auto-grow is axis-aware and follows the flow `Direction`: for a `Right`/`Left` flow (connectors attach to the Left/Right
+faces, spread vertically) the box's **height** grows to fit each label's height; for a `Down`/`Up` flow (connectors
+attach to the Top/Bottom faces, spread horizontally) the box's **width** grows to fit each label's actual rendered width
+instead. The
+[gallery's "Parallel edges and named ports" diagrams](https://github.com/demaconsulting/Rendering/blob/main/docs/gallery/README.md)
+show complete, rendered examples of preserved vs. merged parallel edges, horizontal vs. vertical port placement, and the
 horizontal- vs. vertical-flow parallel-edge auto-grow behavior.
 
 ### SysML-style port glyphs and outside labels
@@ -463,7 +462,8 @@ monitor.Appearance = new PortAppearance(PortDirection.InOut, OutlineStyle: LineS
 ```
 
 A port with no `Appearance` (the default) is the legacy filled square with its label inside the box, so existing
-diagrams render exactly as before. The [gallery's "SysML ports & connection ends" diagrams](../gallery/README.md)
+diagrams render exactly as before. The
+[gallery's "SysML ports & connection ends" diagrams](https://github.com/demaconsulting/Rendering/blob/main/docs/gallery/README.md)
 show the glyphs in both flow directions, and its "SysML port glyph matrix" shows every form on every face.
 
 ### Connection end labels
@@ -525,12 +525,11 @@ controller.Children.AddEdge("command-driver", command, driver);
 controller.Children.AddEdge("command-logger", command, logger);
 ```
 
-The engine emits exactly one `LayoutPort` anchor for the boundary port, carrying both labels, with the
-external approach edge and every internal delegation edge reaching that one anchor. External fan-out
-(several sibling approach edges) and internal fan-out (several internal delegation edges) are both
-consolidated onto the single shared anchor. The
-[gallery's "Boundary and delegation ports" diagrams](../gallery/README.md) show complete, rendered
-horizontal- and vertical-flow examples, including both fan-out directions.
+The engine emits exactly one `LayoutPort` anchor for the boundary port, carrying both labels, with the external approach
+edge and every internal delegation edge reaching that one anchor. External fan-out (several sibling approach edges) and
+internal fan-out (several internal delegation edges) are both consolidated onto the single shared anchor. The
+[gallery's "Boundary and delegation ports" diagrams](https://github.com/demaconsulting/Rendering/blob/main/docs/gallery/README.md)
+show complete, rendered horizontal- and vertical-flow examples, including both fan-out directions.
 
 ## Option cascading
 

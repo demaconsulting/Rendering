@@ -25,5 +25,5 @@ VersionMark is installed as a .NET local tool via `.config/dotnet-tools.json` an
 `artifacts/versionmark-{job}.json` file and a self-validation step that writes a TRX result; the
 documentation-build job then runs the publish step to merge all captured JSON files into the versions
 report. Its inputs are the per-job capture JSON files; its output is written to the build-notes
-`generated/` folder and compiled by Pandoc and WeasyPrint. VersionMark is not referenced by the
+`generated/` folder and compiled into the Build Notes PDF by PrintMark. VersionMark is not referenced by the
 delivered Rendering packages.
