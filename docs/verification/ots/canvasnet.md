@@ -22,7 +22,7 @@ constitutes evidence that CanvasNet performs the required functionality correctl
 
 #### Render_SingleBox_ProducesPngSignature
 
-**Scenario**: `PngRenderer` uses CanvasNet's managed `Surface` and drawing `Canvas` to draw a
+**Scenario**: `PngRenderer` uses CanvasNet's managed `Surface` and drawing `DrawingContext` to draw a
 single box and encodes the result as PNG.
 
 **Expected**: The output begins with the PNG signature bytes, confirming CanvasNet's PNG codec ran

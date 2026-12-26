@@ -11,7 +11,7 @@ using DemaConsulting.CanvasNet.Geometry;
 using DemaConsulting.CanvasNet.Rendering;
 using DemaConsulting.Rendering.Abstractions;
 
-using CanvasRenderer = DemaConsulting.CanvasNet.Rendering.Canvas;
+using CanvasRenderer = DemaConsulting.CanvasNet.Rendering.DrawingContext;
 using CanvasTextAlign = DemaConsulting.CanvasNet.Rendering.TextAlign;
 using GeometryPath = DemaConsulting.CanvasNet.Geometry.Path;
 using ModelTextAlign = DemaConsulting.Rendering.TextAlign;

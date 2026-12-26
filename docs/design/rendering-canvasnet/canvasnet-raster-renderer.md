@@ -41,7 +41,7 @@ The unit is otherwise stateless: render-time state lives in method-local variabl
   obstacle) *before* allocating the raster surface, grows the required width and
   height to include the full bounding-box extent of every placed connector label, allocates a
   managed `Surface`, clears it to `RenderOptions.Theme.BackgroundColor`, draws every node through a
-  CanvasNet `Canvas`, and finally draws connector labels in a dedicated pass at their finalized
+  CanvasNet `DrawingContext`, and finally draws connector labels in a dedicated pass at their finalized
   positions. Sizing the surface only after label placement is known prevents a nudged label from
   landing outside the bitmap and being invisibly clipped.
 - **`Render(LayoutTree, RenderOptions, Stream)`** — validates the output stream, calls
@@ -225,7 +225,7 @@ step.
   beyond writing the encoded bytes.
 - **Resource cleanup on failure** — the render path disposes the allocated `Surface` with a `using`
   declaration even when an exception is thrown mid-render. Other CanvasNet helper objects
-  (`Canvas`, `PathBuilder`, `Geometry.Path`, `StrokeStyle`, `TrueTypeFont`) are plain managed
+  (`DrawingContext`, `PathBuilder`, `Geometry.Path`, `StrokeStyle`, `TrueTypeFont`) are plain managed
   objects and require no explicit disposal.
 
 ### CanvasNetRasterRenderer Dependencies
@@ -235,7 +235,7 @@ step.
 - **`DemaConsulting.Rendering.Abstractions`** — consumes the `IRenderer` contract it implements as
   well as `RenderOptions`, `Theme`, `NotationMetrics`, `BoxMetrics`, and `ConnectorLabelPlacer`
   for drawing geometry and typography.
-- **CanvasNet (OTS)** — uses `Surface`, `Canvas`, `Rgba32`, `StrokeStyle`, `PathBuilder`,
+- **CanvasNet (OTS)** — uses `Surface`, `DrawingContext`, `Rgba32`, `StrokeStyle`, `PathBuilder`,
   `Geometry.Path`, `CornerRoundEffect`, `TextRenderer`, and `TrueTypeFont` for allocation,
   drawing, text measurement, and encoding orchestration; see *CanvasNet Integration Design* under
   `docs/design/ots/` for lifecycle details.

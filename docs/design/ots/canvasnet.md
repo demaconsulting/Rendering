@@ -13,8 +13,9 @@ CanvasNet is authored by DemaConsulting as a **pure managed .NET library with no
 dependency**: its drawing, text, and codec code is entirely managed, and it ships no
 platform-specific native assets. Its only P/Invoke calls are to the Windows, Linux, and macOS
 system file APIs inside its linked-file resolver (`DemaConsulting.CanvasNet.Files`), which the
-Rendering renderers never call. Its only package dependency is `System.Numerics.Tensors`,
-which it uses as a SIMD helper.
+Rendering renderers never call. Its package dependencies are `System.Numerics.Tensors` (a SIMD helper),
+`DemaConsulting.FileScope` (the linked-file resolver), and the `DemaConsulting.Fonts` packages (the font catalog
+and the bundled Liberation, Montserrat, and Noto font data, each under its own OFL license).
 
 **Version**: the `DemaConsulting.CanvasNet` version referenced in
 `src/DemaConsulting.Rendering.CanvasNet/DemaConsulting.Rendering.CanvasNet.csproj`. It ships `net10.0` and
@@ -42,7 +43,7 @@ CanvasNet's release notes before the dependency version is raised.
 
 - **Managed raster surface** — `Surface` provides the in-memory raster pixel store that
   `CanvasNetRasterRenderer` clears, draws into, and finally passes to the concrete codec.
-- **Drawing canvas and geometry** — `Canvas`, `StrokeStyle`, `PathBuilder`, `Geometry.Path`, and
+- **Drawing canvas and geometry** — `DrawingContext`, `StrokeStyle`, `PathBuilder`, `Geometry.Path`, and
   `CornerRoundEffect` draw filled and stroked rectangles, rounded outlines, connector paths, and
   end-marker shapes.
 - **Text rendering** — `TextRenderer` measures and draws node titles and labels using embedded Noto
@@ -78,7 +79,7 @@ has no effect on this package, and its file-access behavior is unchanged.
 **Resource lifecycle and disposal.** CanvasNet's object model is predominantly ordinary managed
 objects. The only object in the renderer path that requires deterministic disposal is `Surface`,
 which owns the raster buffer and implements `IDisposable`; it is allocated inside `Render` or
-`RenderToSurface` and disposed by the caller or by the wrapping `using` declaration. `Canvas`,
+`RenderToSurface` and disposed by the caller or by the wrapping `using` declaration. `DrawingContext`,
 `Path`, `PathBuilder`, `StrokeStyle`, and `TrueTypeFont` are plain managed objects and do not form
 a cascading disposal chain.
 
