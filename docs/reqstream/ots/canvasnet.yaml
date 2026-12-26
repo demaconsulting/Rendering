@@ -18,7 +18,7 @@ sections:
           - id: Rendering-OTS-CanvasNet-Rasterize
             title: CanvasNet shall draw shapes and lines onto a managed raster surface.
             justification: |
-              CanvasNet's Surface and Canvas provide the in-memory raster surface, and its managed
+              CanvasNet's Surface and DrawingContext provide the in-memory raster surface, and its managed
               drawing primitives render filled and stroked shapes, that CanvasNetRasterRenderer uses
               to draw layout boxes and connector lines. Passing tests that sample drawn pixels
               confirm these primitives operate correctly.

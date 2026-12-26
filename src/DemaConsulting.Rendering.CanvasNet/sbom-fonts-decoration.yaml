@@ -6,12 +6,17 @@ schema: sbommark-decoration/1
 # version 2.015, the copyright "2022 The Noto Project Authors" and the SIL Open Font License 1.1, and Fonts/OFL.txt
 # (also packed at content/Fonts/OFL.txt) is the license text. The embedded resources have the kind "data" and, like
 # every embedded resource, no file of their own, so the component lists no file.
+#
+# Since DemaConsulting.CanvasNet 0.4.2 the dependency DemaConsulting.Fonts.NotoSans carries an embedded SBOM that
+# already lists the same upstream Noto Sans 2.015 as pkg:generic/noto-sans@2.015. That is the copy of the dependency;
+# this component is the separate copy that this assembly embeds, so it has an identity of its own (a second
+# declaration of the dependency's identity fails the pack with SBM4006).
 components:
-  - id: noto-sans
-    name: "Noto Sans"
+  - id: embedded-noto-sans
+    name: "Noto Sans (embedded copy)"
     version: "2.015"
     kind: data
-    purl: "pkg:generic/noto-sans@2.015"
+    purl: "pkg:generic/noto-sans-embedded@2.015"
     supplier: {organization: "The Noto Project Authors", url: "https://github.com/notofonts/latin-greek-cyrillic"}
     manufacturer: {organization: "The Noto Project Authors", url: "https://github.com/notofonts/latin-greek-cyrillic"}
     homepage: "https://github.com/notofonts/latin-greek-cyrillic"
@@ -25,4 +30,4 @@ components:
     concluded-license: "OFL-1.1"
     dependencies-complete: true
 relationships:
-  - {from: subject, type: contains, to: noto-sans, comment: "Compiled into the assembly as the embedded resources NotoSans-Regular.ttf, NotoSans-Bold.ttf, NotoSans-Italic.ttf and NotoSans-BoldItalic.ttf"}
+  - {from: subject, type: contains, to: embedded-noto-sans, comment: "Compiled into the assembly as the embedded resources NotoSans-Regular.ttf, NotoSans-Bold.ttf, NotoSans-Italic.ttf and NotoSans-BoldItalic.ttf"}

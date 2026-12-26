@@ -2,7 +2,7 @@
 # System-Level Platform Requirements
 #
 # These requirements specify the platforms and frameworks the rendering library must support.
-# Test links use a source-filter prefix (e.g. "windows@", "net8.0@") to restrict which test results
+# Test links use a source-filter prefix (e.g. "windows@", "net10.0@") to restrict which test results
 # count as evidence, so a platform requirement is only satisfied by a run on that platform or runtime.
 #
 # Each platform requirement is traced to representative tests spanning the three managed layers of the
@@ -42,31 +42,6 @@ sections:
           - "macos@Get_AfterSet_ReturnsStoredValue"
           - "macos@Apply_ChainGraph_PlacesLayeredBoxesAndRoutesEdges"
           - "macos@SvgRenderer_Render_SingleBox_ProducesSvgDocument"
-
-      - id: Rendering-Platform-Net8
-        title: The rendering library shall support the .NET 8 runtime.
-        tags: [system]
-        justification: |
-          .NET 8 is a Long-Term Support (LTS) release that reached end of support in November 2026.
-          The library continues to support this runtime so that users who have not yet migrated to
-          a newer release, such as enterprise environments with slow upgrade cycles, can keep
-          using it.
-        tests:
-          - "net8.0@Get_AfterSet_ReturnsStoredValue"
-          - "net8.0@Apply_ChainGraph_PlacesLayeredBoxesAndRoutesEdges"
-          - "net8.0@SvgRenderer_Render_SingleBox_ProducesSvgDocument"
-
-      - id: Rendering-Platform-Net9
-        title: The rendering library shall support the .NET 9 runtime.
-        tags: [system]
-        justification: |
-          .NET 9 is a Standard-Term Support (STS) release that has reached end of support. The
-          library continues to support this runtime so that users who have not yet migrated to a
-          newer release can keep using it.
-        tests:
-          - "net9.0@Get_AfterSet_ReturnsStoredValue"
-          - "net9.0@Apply_ChainGraph_PlacesLayeredBoxesAndRoutesEdges"
-          - "net9.0@SvgRenderer_Render_SingleBox_ProducesSvgDocument"
 
       - id: Rendering-Platform-Net10
         title: The rendering library shall support the .NET 10 runtime.

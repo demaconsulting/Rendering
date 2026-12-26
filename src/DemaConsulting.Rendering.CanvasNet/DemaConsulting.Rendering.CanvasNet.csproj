@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFrameworks>net8.0;net9.0;net10.0;net11.0</TargetFrameworks>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
     <LangVersion>latest</LangVersion>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
@@ -50,7 +50,9 @@ CanvasNet is used for PNG and JPEG rendering (MIT license, copyright DEMA Consul
          BSI TR-03183-2 status separately, for information only.
          SbomMarkDecorationFile names two files, applied in order: ..\sbom-decoration.yaml credits the author of the
          source-only Polyfill package, whose nuspec names only the package as its author, and
-         sbom-fonts-decoration.yaml describes the Noto Sans fonts that the assembly embeds. -->
+         sbom-fonts-decoration.yaml describes the Noto Sans fonts that the assembly embeds, under an identity of its
+         own because the embedded SBOM of the DemaConsulting.Fonts.NotoSans dependency (DemaConsulting.CanvasNet 0.4.2)
+         already lists the dependency's copy of Noto Sans 2.015. -->
     <SbomMarkConformance>ntia-2021</SbomMarkConformance>
     <SbomMarkDecorationFile>..\sbom-decoration.yaml;sbom-fonts-decoration.yaml</SbomMarkDecorationFile>
   </PropertyGroup>
@@ -61,20 +63,20 @@ CanvasNet is used for PNG and JPEG rendering (MIT license, copyright DEMA Consul
     <PackageReference Include="Polyfill" Version="11.4.5" PrivateAssets="All" />
     <PackageReference Include="Microsoft.SourceLink.GitHub" Version="10.0.403" PrivateAssets="All" />
     <PackageReference Include="DemaConsulting.ApiMark.MSBuild" Version="0.5.12" PrivateAssets="All" />
-    <PackageReference Include="DemaConsulting.CanvasNet" Version="0.2.0" />
+    <PackageReference Include="DemaConsulting.CanvasNet" Version="0.4.2" />
   </ItemGroup>
 
   <!-- Reviewed license conclusions of the shipped third-party packages (Polyfill is source-only and compiled in).
-       DemaConsulting.CanvasNet and System.Numerics.Tensors are concluded under the owner's AND policy (decided
-       2026-12-17): CanvasNet declares MIT but its package also carries the license texts of the Liberation and Noto
-       fonts that it bundles (SIL Open Font License 1.1), and System.Numerics.Tensors declares MIT but compiled code
-       of it is derived from amd/aocl-libm-ose (BSD-3-Clause). -->
-  <ItemGroup Label="Reviewed license conclusions (license register 2026-12-13 and decided 2026-12-17)">
+       DemaConsulting.CanvasNet and System.Numerics.Tensors were concluded under the owner's AND policy (decided
+       2026-12-17). CanvasNet 0.4.2 declares MIT and bundles no fonts any more: they come from the
+       DemaConsulting.Fonts* packages, which declare their own OFL licenses. System.Numerics.Tensors declares MIT but
+       compiled code of it is derived from amd/aocl-libm-ose (BSD-3-Clause). -->
+  <ItemGroup Label="Reviewed license conclusions (license register 2026-12-13, decided 2026-12-17, CanvasNet reviewed 2026-12-26)">
     <SbomMarkConclude Include="Polyfill" Version="[11.0.0, 12.0.0)" Declared="MIT"
                       License="MIT" Reason="nuspec MIT expression; upstream license.txt at 11.4.5 (MIT text); source-only reviewed 2026-12-13" />
-    <SbomMarkConclude Include="DemaConsulting.CanvasNet" Version="[0.2.0, 0.3.0)" Declared="MIT"
-                      License="MIT AND OFL-1.1-RFN AND OFL-1.1-no-RFN" Reason="nuspec MIT; bundled Liberation and Noto fonts; decided 2026-12-17 under owner AND policy" />
-    <SbomMarkConclude Include="System.Numerics.Tensors" Version="[10.0.0, 11.0.0)" Declared="MIT"
+    <SbomMarkConclude Include="DemaConsulting.CanvasNet" Version="[0.4.2, 0.5.0)" Declared="MIT"
+                      License="MIT" Reason="nuspec MIT; version 0.4.2 bundles no fonts, the DemaConsulting.Fonts* packages carry them under their declared OFL licenses; reviewed 2026-12-26" />
+    <SbomMarkConclude Include="System.Numerics.Tensors" Version="[10.0.0, 12.0.0)" Declared="MIT"
                       License="MIT AND BSD-3-Clause" Reason="nuspec MIT; aocl-libm-ose BSD-3-Clause code; decided 2026-12-17 under owner AND policy" />
   </ItemGroup>
 

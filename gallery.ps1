@@ -29,7 +29,7 @@ $env:RENDERING_GALLERY_DIR = $galleryDir
 try {
     # Generate from a single target framework: the gallery output is deterministic across TFMs, and
     # running all frameworks in parallel would race on the shared docs/gallery output files.
-    dotnet test $galleryProject --configuration Release --framework net8.0
+    dotnet test $galleryProject --configuration Release --framework net10.0
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 }
 finally {

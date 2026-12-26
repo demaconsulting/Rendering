@@ -41,8 +41,8 @@ Rendering provides:
 
 ## Installation
 
-Targets .NET Standard 2.0 and .NET 8 or later (the CanvasNet raster package targets .NET 8 or later only);
-tested on .NET Framework 4.8.1 and .NET 8 or later.
+Targets .NET Standard 2.0 and .NET 10 or later (the CanvasNet raster package targets .NET 10 or later only);
+tested on .NET Framework 4.8.1 and .NET 10 or later.
 Install the layout engine and the SVG renderer:
 
 ```bash
@@ -74,7 +74,7 @@ new SvgRenderer().Render(tree, new RenderOptions(Themes.Light), output);
 ```
 
 Swap `SvgRenderer` for `PngRenderer` or `JpegRenderer` from the `DemaConsulting.Rendering.CanvasNet`
-package (.NET 8 or later) to produce a raster image instead.
+package (.NET 10 or later) to produce a raster image instead.
 
 ## API Reference
 
