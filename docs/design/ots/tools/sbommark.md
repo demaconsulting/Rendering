@@ -31,8 +31,9 @@ to the package authors. Each project sets `SbomMarkConformance` to `ntia-2021`, 
 the same conformance profile as the CI gate, and `SbomMarkDecorationFile`. The shared `src/sbom-decoration.yaml`
 credits Simon Cropp as the supplier and manufacturer of the source-only Polyfill package, whose nuspec names only
 the package as its author, and records the upstream source repository and a description of the package. The
-CanvasNet renderer project adds `sbom-fonts-decoration.yaml`, which describes the Noto Sans fonts that its assembly
-embeds as resources (SIL Open Font License 1.1) as a component of the kind `data` that the package contains.
+Noto Sans fonts that the CanvasNet renderer assembly embeds as resources (SIL Open Font License 1.1) need no
+decoration of their own: the embedded SBOM of the `DemaConsulting.Fonts.NotoSans` package, a dependency of
+`DemaConsulting.CanvasNet` 0.4.2, already lists the same upstream Noto Sans 2.015 as a component of the kind `data`.
 
 Each library project references its sibling projects, which are published as packages of their own, so a
 sibling is a NuGet dependency in the SBOM and not bundled content: the projects need neither bundled assets nor
