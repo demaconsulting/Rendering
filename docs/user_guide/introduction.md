@@ -69,7 +69,7 @@ Package dependencies form an acyclic graph: `Abstractions` and `Layout` depend o
 
 ## Supported Frameworks
 
-Every package targets .NET 8, 9, 10, and 11. The model, abstractions, layout, and SVG packages also target
+Every package targets .NET 10 and 11. The model, abstractions, layout, and SVG packages also target
 .NET Standard 2.0 (tested on .NET Framework 4.8.1) with no external dependencies on that target, so a Roslyn
 analyzer or source generator can reference them and lay out and emit SVG diagrams at compile time. The CanvasNet
 raster package is deliberately excluded, because the CanvasNet package does not support .NET Standard 2.0.

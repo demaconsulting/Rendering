@@ -17,8 +17,8 @@ Rendering renderers never call. Its only package dependency is `System.Numerics.
 which it uses as a SIMD helper.
 
 **Version**: the `DemaConsulting.CanvasNet` version referenced in
-`src/DemaConsulting.Rendering.CanvasNet/DemaConsulting.Rendering.CanvasNet.csproj`. It ships `net8.0`, `net9.0`,
-`net10.0`, and `net11.0` assets, so each target framework of the renderer package binds to a
+`src/DemaConsulting.Rendering.CanvasNet/DemaConsulting.Rendering.CanvasNet.csproj`. It ships `net10.0` and
+`net11.0` assets, so each target framework of the renderer package binds to a
 matching CanvasNet asset.
 
 **License**: MIT (`DemaConsulting.CanvasNet`, referenced as a NuGet package; see the `Dependencies`

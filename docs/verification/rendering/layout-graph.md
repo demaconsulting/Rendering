@@ -22,7 +22,7 @@ exceptions.
 - **Project**: `test/DemaConsulting.Rendering.Tests/LayoutGraphTests.cs`,
   `LayoutGraphPortTests.cs` (port-model scenarios), and `NotationPrimitiveModelTests.cs`
   (node-appearance scenario).
-- **Target frameworks**: .NET 8, .NET 9, .NET 10, and .NET 11.
+- **Target frameworks**: .NET 10 and .NET 11.
 - **Dependencies**: no external services, files, or network access; every test uses only in-memory
   graph objects.
 

@@ -21,7 +21,7 @@ insertion order, and that the depth-not-color and absolute-coordinate invariants
 - **Framework**: xUnit, run through the standard `dotnet test` runner.
 - **Test project**: `DemaConsulting.Rendering.Tests`, source files `LayoutTests.cs` and
   `NotationPrimitiveModelTests.cs`.
-- **Runtime**: any target framework built by the solution (`net8.0`, `net9.0`, `net10.0`, or `net11.0`).
+- **Runtime**: any target framework built by the solution (`net10.0` or `net11.0`).
 - **Dependencies**: none beyond the standard test runner; no external services, network, filesystem,
   or configuration is required.
 - **Isolation**: each test constructs its own record instances, so there is no shared mutable state
