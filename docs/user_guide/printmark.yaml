@@ -6,6 +6,9 @@ theme: [../theme/dema.theme.yaml]
 resource-path: [../images]
 heading-numbers: {enabled: true, depth: 3}
 pdfa: a3u
+# Links that leave this folder resolve against the folder's address on GitHub, so ../gallery/README.md works in the
+# Markdown on GitHub and in the PDF
+link-base-url: https://github.com/demaconsulting/Rendering/blob/main/docs/user_guide/
 parts:
   - {id: cover, kind: cover, template: cover}
   - {id: contents, kind: toc, title: Contents, depth: 3, start: next}
