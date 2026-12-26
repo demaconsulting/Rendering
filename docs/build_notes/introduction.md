@@ -9,6 +9,14 @@ release of Rendering. It provides transparency about what has changed since the
 previous version and helps users understand the improvements and fixes included
 in this build.
 
+## Breaking Changes
+
+This release drops the `net8.0` and `net9.0` target frameworks, which are out of Microsoft support. The libraries
+target `netstandard2.0`, `net10.0`, and `net11.0`, and `DemaConsulting.Rendering.CanvasNet` targets `net10.0` and
+`net11.0` only. Consumers on `net8.0` or `net9.0` must move to .NET 10 or later (the libraries other than the
+CanvasNet renderer remain usable from any .NET Standard 2.0 runtime). `DemaConsulting.Rendering.CanvasNet` also
+moves to `DemaConsulting.CanvasNet` 0.4.2, whose fonts now come from the `DemaConsulting.Fonts` packages.
+
 ## Scope
 
 This build notes report covers:
