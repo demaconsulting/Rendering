@@ -48,13 +48,13 @@ CanvasNet is used for PNG and JPEG rendering (MIT license, copyright DEMA Consul
          the package identity comes from the nuspec and the supplier defaults to the authors.
          Pack evaluates the NTIA 2021 profile, the same gate that CI applies with 'sbommark check'; CI reports the
          BSI TR-03183-2 status separately, for information only.
-         SbomMarkDecorationFile names ..\sbom-decoration.yaml, which credits the author of the source-only Polyfill
-         package, whose nuspec names only the package as its author. The Noto Sans fonts that the assembly embeds need
-         no decoration since DemaConsulting.CanvasNet 0.4.2: the embedded SBOM of its DemaConsulting.Fonts.NotoSans
-         dependency already lists the same upstream Noto Sans 2.015 (pkg:generic/noto-sans@2.015, OFL-1.1-no-RFN),
-         and declaring it again fails the pack with SBM4006. -->
+         SbomMarkDecorationFile names two files, applied in order: ..\sbom-decoration.yaml credits the author of the
+         source-only Polyfill package, whose nuspec names only the package as its author, and
+         sbom-fonts-decoration.yaml describes the Noto Sans fonts that the assembly embeds, under an identity of its
+         own because the embedded SBOM of the DemaConsulting.Fonts.NotoSans dependency (DemaConsulting.CanvasNet 0.4.2)
+         already lists the dependency's copy of Noto Sans 2.015. -->
     <SbomMarkConformance>ntia-2021</SbomMarkConformance>
-    <SbomMarkDecorationFile>..\sbom-decoration.yaml</SbomMarkDecorationFile>
+    <SbomMarkDecorationFile>..\sbom-decoration.yaml;sbom-fonts-decoration.yaml</SbomMarkDecorationFile>
   </PropertyGroup>
 
   <!-- Build Tool Dependencies -->
