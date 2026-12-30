@@ -61,7 +61,7 @@
 
   <!-- Reviewed license conclusions of the shipped third-party packages (Polyfill is source-only and compiled in) -->
   <ItemGroup Label="Reviewed license conclusions (license register 2026-12-13)">
-    <SbomMarkConclude Include="Polyfill" Version="[11.0.0, 12.0.0)" Declared="MIT"
+    <SbomMarkConclude Include="Polyfill" Declared="MIT"
                       License="MIT" Reason="nuspec MIT expression; upstream license.txt at 11.4.5 (MIT text); source-only reviewed 2026-12-13" />
   </ItemGroup>
 

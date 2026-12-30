@@ -72,11 +72,11 @@ CanvasNet is used for PNG and JPEG rendering (MIT license, copyright DEMA Consul
        DemaConsulting.Fonts* packages, which declare their own OFL licenses. System.Numerics.Tensors declares MIT but
        compiled code of it is derived from amd/aocl-libm-ose (BSD-3-Clause). -->
   <ItemGroup Label="Reviewed license conclusions (license register 2026-12-13, decided 2026-12-17, CanvasNet reviewed 2026-12-26)">
-    <SbomMarkConclude Include="Polyfill" Version="[11.0.0, 12.0.0)" Declared="MIT"
+    <SbomMarkConclude Include="Polyfill" Declared="MIT"
                       License="MIT" Reason="nuspec MIT expression; upstream license.txt at 11.4.5 (MIT text); source-only reviewed 2026-12-13" />
-    <SbomMarkConclude Include="DemaConsulting.CanvasNet" Version="[0.4.2, 0.5.0)" Declared="MIT"
+    <SbomMarkConclude Include="DemaConsulting.CanvasNet" Declared="MIT"
                       License="MIT" Reason="nuspec MIT; version 0.4.2 bundles no fonts, the DemaConsulting.Fonts* packages carry them under their declared OFL licenses; reviewed 2026-12-26" />
-    <SbomMarkConclude Include="System.Numerics.Tensors" Version="[10.0.0, 12.0.0)" Declared="MIT"
+    <SbomMarkConclude Include="System.Numerics.Tensors" Declared="MIT"
                       License="MIT AND BSD-3-Clause" Reason="nuspec MIT; aocl-libm-ose BSD-3-Clause code; decided 2026-12-17 under owner AND policy" />
   </ItemGroup>
 
